@@ -626,5 +626,1929 @@
       ],
       "num_obstacles": 100
     }
+  ],
+  "dynamic_episodes": [
+    {
+      "seed": 0,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.339,
+        0.565,
+        0.346
+      ],
+      "path_lengths": [
+        36.056,
+        36.003,
+        35.963
+      ]
+    },
+    {
+      "seed": 1,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.487,
+        0.473,
+        0.333
+      ],
+      "path_lengths": [
+        36.082,
+        36.185,
+        35.931
+      ]
+    },
+    {
+      "seed": 2,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.374,
+        0.318,
+        0.418
+      ],
+      "path_lengths": [
+        35.945,
+        36.054,
+        36.047
+      ]
+    },
+    {
+      "seed": 3,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.301,
+        0.357,
+        0.355
+      ],
+      "path_lengths": [
+        36.123,
+        36.036,
+        36.117
+      ]
+    },
+    {
+      "seed": 4,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.339,
+        0.26,
+        0.234
+      ],
+      "path_lengths": [
+        36.106,
+        36.146,
+        36.202
+      ]
+    },
+    {
+      "seed": 5,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.435,
+        0.283,
+        0.617
+      ],
+      "path_lengths": [
+        36.167,
+        36.217,
+        36.066
+      ]
+    },
+    {
+      "seed": 6,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.473,
+        0.382,
+        0.356
+      ],
+      "path_lengths": [
+        36.166,
+        36.021,
+        36.201
+      ]
+    },
+    {
+      "seed": 7,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.377,
+        0.403,
+        0.315
+      ],
+      "path_lengths": [
+        36.11,
+        36.188,
+        36.143
+      ]
+    },
+    {
+      "seed": 8,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.365,
+        0.461,
+        0.346
+      ],
+      "path_lengths": [
+        36.183,
+        36.12,
+        36.14
+      ]
+    },
+    {
+      "seed": 9,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.45,
+        0.537,
+        0.4
+      ],
+      "path_lengths": [
+        36.161,
+        36.161,
+        35.952
+      ]
+    },
+    {
+      "seed": 10,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.401,
+        0.349,
+        0.542
+      ],
+      "path_lengths": [
+        36.0,
+        36.021,
+        36.069
+      ]
+    },
+    {
+      "seed": 11,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.315,
+        0.465,
+        0.6
+      ],
+      "path_lengths": [
+        36.253,
+        36.046,
+        36.136
+      ]
+    },
+    {
+      "seed": 12,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.335,
+        0.338,
+        0.332
+      ],
+      "path_lengths": [
+        36.181,
+        36.154,
+        36.131
+      ]
+    },
+    {
+      "seed": 13,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.421,
+        0.32,
+        0.38
+      ],
+      "path_lengths": [
+        36.128,
+        36.232,
+        36.199
+      ]
+    },
+    {
+      "seed": 14,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.396,
+        0.3,
+        0.329
+      ],
+      "path_lengths": [
+        36.106,
+        36.099,
+        36.041
+      ]
+    },
+    {
+      "seed": 15,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.337,
+        0.325,
+        0.295
+      ],
+      "path_lengths": [
+        36.196,
+        36.091,
+        35.963
+      ]
+    },
+    {
+      "seed": 16,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.389,
+        0.179,
+        0.22
+      ],
+      "path_lengths": [
+        36.093,
+        36.446,
+        36.207
+      ]
+    },
+    {
+      "seed": 17,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.308,
+        0.38,
+        0.399
+      ],
+      "path_lengths": [
+        36.141,
+        36.107,
+        36.133
+      ]
+    },
+    {
+      "seed": 18,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.131,
+        0.364,
+        0.432
+      ],
+      "path_lengths": [
+        36.381,
+        35.96,
+        36.042
+      ]
+    },
+    {
+      "seed": 19,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.305,
+        0.289,
+        0.396
+      ],
+      "path_lengths": [
+        36.07,
+        36.13,
+        36.11
+      ]
+    },
+    {
+      "seed": 20,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.438,
+        0.267,
+        0.438
+      ],
+      "path_lengths": [
+        36.089,
+        36.169,
+        36.11
+      ]
+    },
+    {
+      "seed": 21,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.495,
+        0.384,
+        0.263
+      ],
+      "path_lengths": [
+        36.072,
+        36.171,
+        36.222
+      ]
+    },
+    {
+      "seed": 22,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.396,
+        0.323,
+        0.337
+      ],
+      "path_lengths": [
+        36.114,
+        36.124,
+        36.165
+      ]
+    },
+    {
+      "seed": 23,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.335,
+        0.337,
+        0.312
+      ],
+      "path_lengths": [
+        36.225,
+        35.992,
+        36.187
+      ]
+    },
+    {
+      "seed": 24,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.408,
+        0.498,
+        0.352
+      ],
+      "path_lengths": [
+        36.065,
+        36.016,
+        36.056
+      ]
+    },
+    {
+      "seed": 25,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.483,
+        0.378,
+        0.494
+      ],
+      "path_lengths": [
+        36.012,
+        36.087,
+        36.02
+      ]
+    },
+    {
+      "seed": 26,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.352,
+        0.388,
+        0.552
+      ],
+      "path_lengths": [
+        36.122,
+        36.11,
+        36.038
+      ]
+    },
+    {
+      "seed": 27,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.26,
+        0.271,
+        0.31
+      ],
+      "path_lengths": [
+        36.184,
+        36.1,
+        36.163
+      ]
+    },
+    {
+      "seed": 28,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.416,
+        0.331,
+        0.341
+      ],
+      "path_lengths": [
+        36.181,
+        35.932,
+        36.155
+      ]
+    },
+    {
+      "seed": 29,
+      "num_robots": 3,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false
+      ],
+      "num_success": 3,
+      "num_collision": 0,
+      "min_clearance": [
+        0.236,
+        0.302,
+        0.251
+      ],
+      "path_lengths": [
+        36.301,
+        36.109,
+        36.048
+      ]
+    }
+  ],
+  "mixed_episodes": [
+    {
+      "seed": 1000,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.318,
+        0.323,
+        0.475,
+        0.395,
+        0.471
+      ],
+      "path_lengths": [
+        35.962,
+        36.017,
+        36.071,
+        35.984,
+        36.207
+      ]
+    },
+    {
+      "seed": 1001,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.319,
+        0.508,
+        0.251,
+        0.404,
+        0.39
+      ],
+      "path_lengths": [
+        36.191,
+        35.988,
+        36.041,
+        36.005,
+        36.115
+      ]
+    },
+    {
+      "seed": 1002,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.351,
+        0.342,
+        0.297,
+        0.359,
+        0.359
+      ],
+      "path_lengths": [
+        36.096,
+        35.968,
+        36.031,
+        36.174,
+        36.013
+      ]
+    },
+    {
+      "seed": 1003,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.32,
+        0.431,
+        0.314,
+        0.301,
+        0.293
+      ],
+      "path_lengths": [
+        36.122,
+        36.151,
+        36.073,
+        36.068,
+        36.145
+      ]
+    },
+    {
+      "seed": 1004,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.324,
+        0.215,
+        0.349,
+        0.558,
+        0.348
+      ],
+      "path_lengths": [
+        36.055,
+        36.178,
+        36.091,
+        36.028,
+        36.189
+      ]
+    },
+    {
+      "seed": 1005,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.322,
+        0.308,
+        0.328,
+        0.283,
+        0.291
+      ],
+      "path_lengths": [
+        36.034,
+        36.091,
+        36.178,
+        36.234,
+        36.153
+      ]
+    },
+    {
+      "seed": 1006,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.37,
+        0.368,
+        0.43,
+        0.348,
+        0.475
+      ],
+      "path_lengths": [
+        36.229,
+        36.109,
+        36.226,
+        36.156,
+        36.133
+      ]
+    },
+    {
+      "seed": 1007,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.402,
+        0.45,
+        0.329,
+        0.485,
+        0.287
+      ],
+      "path_lengths": [
+        35.915,
+        36.14,
+        36.174,
+        36.064,
+        36.28
+      ]
+    },
+    {
+      "seed": 1008,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.343,
+        0.357,
+        0.486,
+        0.372,
+        0.494
+      ],
+      "path_lengths": [
+        36.274,
+        36.101,
+        36.097,
+        36.147,
+        36.124
+      ]
+    },
+    {
+      "seed": 1009,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.406,
+        0.331,
+        0.404,
+        0.417,
+        0.344
+      ],
+      "path_lengths": [
+        36.056,
+        36.108,
+        36.164,
+        36.143,
+        36.06
+      ]
+    },
+    {
+      "seed": 1010,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.402,
+        0.294,
+        0.444,
+        0.521,
+        0.272
+      ],
+      "path_lengths": [
+        36.118,
+        36.206,
+        35.986,
+        36.082,
+        35.989
+      ]
+    },
+    {
+      "seed": 1011,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.23,
+        0.357,
+        0.295,
+        0.299,
+        0.267
+      ],
+      "path_lengths": [
+        36.28,
+        36.101,
+        36.109,
+        36.117,
+        36.118
+      ]
+    },
+    {
+      "seed": 1012,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.594,
+        0.298,
+        0.341,
+        0.446,
+        0.439
+      ],
+      "path_lengths": [
+        36.067,
+        36.138,
+        36.091,
+        36.042,
+        36.118
+      ]
+    },
+    {
+      "seed": 1013,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.33,
+        0.414,
+        0.358,
+        0.415,
+        0.337
+      ],
+      "path_lengths": [
+        36.16,
+        35.988,
+        36.168,
+        36.069,
+        36.202
+      ]
+    },
+    {
+      "seed": 1014,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.369,
+        0.371,
+        0.482,
+        0.297,
+        0.319
+      ],
+      "path_lengths": [
+        36.115,
+        36.205,
+        36.063,
+        36.105,
+        36.067
+      ]
+    },
+    {
+      "seed": 1015,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.348,
+        0.754,
+        0.424,
+        0.362,
+        0.348
+      ],
+      "path_lengths": [
+        36.012,
+        35.965,
+        35.928,
+        36.135,
+        36.08
+      ]
+    },
+    {
+      "seed": 1016,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.423,
+        0.386,
+        0.424,
+        0.29,
+        0.356
+      ],
+      "path_lengths": [
+        36.034,
+        36.112,
+        35.976,
+        36.005,
+        36.247
+      ]
+    },
+    {
+      "seed": 1017,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.452,
+        0.324,
+        0.396,
+        0.442,
+        0.386
+      ],
+      "path_lengths": [
+        35.968,
+        36.151,
+        36.127,
+        36.059,
+        36.136
+      ]
+    },
+    {
+      "seed": 1018,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.52,
+        0.394,
+        0.42,
+        0.376,
+        0.355
+      ],
+      "path_lengths": [
+        36.181,
+        36.089,
+        36.091,
+        36.063,
+        36.086
+      ]
+    },
+    {
+      "seed": 1019,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.44,
+        0.345,
+        0.367,
+        0.294,
+        0.317
+      ],
+      "path_lengths": [
+        36.073,
+        36.104,
+        36.005,
+        36.203,
+        36.142
+      ]
+    },
+    {
+      "seed": 1020,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.394,
+        0.329,
+        0.547,
+        0.406,
+        0.45
+      ],
+      "path_lengths": [
+        36.057,
+        36.172,
+        36.099,
+        36.131,
+        36.082
+      ]
+    },
+    {
+      "seed": 1021,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.43,
+        0.336,
+        0.319,
+        0.355,
+        0.269
+      ],
+      "path_lengths": [
+        36.027,
+        36.281,
+        36.121,
+        36.19,
+        36.178
+      ]
+    },
+    {
+      "seed": 1022,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.385,
+        0.421,
+        0.187,
+        0.174,
+        0.345
+      ],
+      "path_lengths": [
+        36.158,
+        36.138,
+        36.604,
+        36.496,
+        36.182
+      ]
+    },
+    {
+      "seed": 1023,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.493,
+        0.361,
+        0.373,
+        0.333,
+        0.354
+      ],
+      "path_lengths": [
+        35.919,
+        36.094,
+        36.083,
+        36.083,
+        36.173
+      ]
+    },
+    {
+      "seed": 1024,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.406,
+        0.355,
+        0.389,
+        0.411,
+        0.31
+      ],
+      "path_lengths": [
+        36.088,
+        36.259,
+        36.131,
+        35.972,
+        35.998
+      ]
+    },
+    {
+      "seed": 1025,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.508,
+        0.374,
+        0.373,
+        0.385,
+        0.312
+      ],
+      "path_lengths": [
+        36.096,
+        36.205,
+        36.169,
+        36.142,
+        36.122
+      ]
+    },
+    {
+      "seed": 1026,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.424,
+        0.268,
+        0.313,
+        0.441,
+        0.391
+      ],
+      "path_lengths": [
+        36.061,
+        36.165,
+        36.185,
+        36.157,
+        36.091
+      ]
+    },
+    {
+      "seed": 1027,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.365,
+        0.479,
+        0.314,
+        0.484,
+        0.341
+      ],
+      "path_lengths": [
+        36.1,
+        36.129,
+        36.192,
+        36.05,
+        36.072
+      ]
+    },
+    {
+      "seed": 1028,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.384,
+        0.459,
+        0.18,
+        0.346,
+        0.237
+      ],
+      "path_lengths": [
+        36.054,
+        36.017,
+        36.238,
+        36.207,
+        36.148
+      ]
+    },
+    {
+      "seed": 1029,
+      "num_robots": 5,
+      "steps": 191,
+      "completion_time": 19.1,
+      "success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "collision": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "num_success": 5,
+      "num_collision": 0,
+      "min_clearance": [
+        0.439,
+        0.385,
+        0.447,
+        0.36,
+        0.362
+      ],
+      "path_lengths": [
+        36.182,
+        36.115,
+        36.029,
+        36.104,
+        36.095
+      ]
+    }
   ]
 }

@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""Generate charts and final Word report for NavRL homework."""
+"""Generate the NavRL figures.
+
+The figure-4 rates and times are read from ``navrl_hw_results.json``;
+no metric is hard-coded in this script.
+"""
+import os, json
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import numpy as np
-import os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 CHART_DIR = os.path.join(OUT, 'figures')
 os.makedirs(CHART_DIR, exist_ok=True)
+
+with open(os.path.join(OUT, 'navrl_hw_results.json'), encoding='utf-8') as _f:
+    _RESULTS = json.load(_f)
+_S = _RESULTS['summary']
 
 plt.rcParams.update({
     'font.family': 'DejaVu Sans',
@@ -80,22 +88,24 @@ plt.savefig(os.path.join(CHART_DIR, 'fig2_pipeline.png'), dpi=160, bbox_inches='
 plt.close()
 
 # ============ Figure 3: Reward Function ============
-fig, ax = plt.subplots(figsize=(9, 5))
-ax.set_xlim(0, 10); ax.set_ylim(-2.5, 2.5); ax.axis('off')
+fig, ax = plt.subplots(figsize=(9, 5.6))
+ax.set_xlim(0, 10); ax.set_ylim(-2.6, 2.6); ax.axis('off')
 
 events = [
-    ('Goal Reached\n(dist < 0.3m)', 2.0, '+10', '#2E7D32'),
-    ('Collision\n(obstacle/robot)', 0.8, '−10', '#C62828'),
-    ('Timeout\n(>600 steps)', -0.4, '−0.01×steps', '#EF6C00'),
-    ('Per-step cost\n(normal step)', -1.4, '−0.01', '#6D4C41'),
-    ('Keep-moving bonus', -2.2, 'NOT USED', '#9E9E9E'),
+    ('R_vel: v · (goal−p) / ‖goal−p‖', 'weight 1.0', '#2E7D32'),
+    ('Alive bonus: constant per step', 'weight 1.0', '#2E7D32'),
+    ('R_static: mean over beams of log(clearance)', 'weight 1.0', '#1565C0'),
+    ('R_dyn: mean over nearby agents of log(distance)', 'weight 1.0', '#6A1B9A'),
+    ('P_smooth: ‖v_t − v_{t−1}‖₂', 'weight −0.1', '#EF6C00'),
+    ('P_height: height violation² (0 in this 2-D setup)', 'weight −8.0', '#9E9E9E'),
 ]
-for i, (label, y, val, color) in enumerate(events):
-    box(0.3, y-0.35, 4.5, 0.7, label, '#FAFAFA', color, fs=10)
-    box(5.5, y-0.35, 2.5, 0.7, val, color, color, fs=11)
-    ax.text(8.3, y, '', fontsize=9)
+ys = [2.0, 1.2, 0.4, -0.4, -1.2, -2.0]
+for (label, val, color), y in zip(events, ys):
+    box(0.3, y - 0.32, 5.4, 0.64, label, '#FAFAFA', color, fs=9.5)
+    box(6.2, y - 0.32, 2.6, 0.64, val, color, color, fs=10)
 
-ax.set_title('Figure 3. Reward Function Components', fontsize=13, fontweight='bold', pad=10)
+ax.set_title('Figure 3. Reward Function Components (per-step shaping)',
+             fontsize=13, fontweight='bold', pad=10)
 plt.tight_layout()
 plt.savefig(os.path.join(CHART_DIR, 'fig3_reward.png'), dpi=160, bbox_inches='tight')
 plt.close()
@@ -104,9 +114,10 @@ plt.close()
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
 
 scenarios = ['Static\n(1 robot)', 'Dynamic\n(3 robots)', 'Mixed\n(5 robots)']
-success = [100, 100, 100]
-collision = [0, 0, 0]
-timeout = [0, 0, 0]
+_groups = [_S['static_only'], _S['dynamic_only'], _S['mixed']]
+success = [g['success_rate'] for g in _groups]
+collision = [g['collision_rate'] for g in _groups]
+timeout = [g['timeout_rate'] for g in _groups]
 colors = ['#1565C0', '#2E7D32', '#C62828']
 
 x = np.arange(len(scenarios))
@@ -120,7 +131,7 @@ axes[0].set_title('Outcome Rates by Scenario')
 axes[0].legend(loc='lower right', fontsize=9)
 axes[0].set_ylim(0, 115)
 
-times = [8.83, 19.1, 19.1]
+times = [g['avg_completion_time'] for g in _groups]
 axes[1].bar(scenarios, times, color=['#1565C0', '#6A1B9A', '#C62828'])
 axes[1].set_ylabel('Avg Completion Time (s)')
 axes[1].set_title('Average Navigation Time')

@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
-"""Generate verified NavRL homework report - corrected reward function."""
+"""Generate the NavRL homework report.
+
+The results table in section 5 is populated from ``navrl_hw_results.json``
+(the output of ``run_hw_eval.py``); no metric is hard-coded here.
+"""
+import os, json
 from docx import Document
 from docx.shared import Pt, RGBColor, Cm, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
-import os
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 CHART = os.path.join(OUT, 'figures')
+
+# --- Load recorded evaluation results (produced by run_hw_eval.py) ---
+_RESULTS_PATH = os.path.join(OUT, 'navrl_hw_results.json')
+with open(_RESULTS_PATH, encoding='utf-8') as _f:
+    _RESULTS = json.load(_f)
+_SUMMARY = _RESULTS['summary']
 
 doc = Document()
 for s in doc.sections:
@@ -66,7 +76,7 @@ def add_image(path, width=6.0, caption=None):
         sr(c.add_run(caption), 9.5, color=GRAY)
 
 # ===== CONTENT =====
-title('NavRL Homework Report (Verified)',
+title('NavRL Homework Report',
       'Autonomous Robot Navigation with PPO · Reward Function & Results')
 
 # 1
@@ -91,7 +101,7 @@ body('Action: continuous 3D velocity (vx, vy, vz), clipped to ±2.0 m/s, transfo
      'dt = 0.1 s in evaluation; max 600 steps (60 s) per episode.')
 
 # 3 - CORRECTED REWARD FUNCTION
-h1('3. Reward Function (Verified from env.py)')
+h1('3. Reward Function (from the upstream training env.py reference)')
 body('The reward is a dense per-step continuous reward, NOT sparse terminal +10/-10. '
      'Source: isaac-training/training/scripts/env.py lines 547–580.', bold=True)
 
@@ -101,7 +111,7 @@ add_table(
         ['reward_vel', 'v · (goal−pos) / |goal−pos|', 'Rewards moving toward goal', '1.0'],
         ['Baseline', 'constant 1.0', 'Per-step positive base reward', '1.0'],
         ['reward_safety_static', 'mean(log(lidar_range − lidar_scan))', 'Encourages distance from static obstacles', '1.0'],
-        ['reward_safety_dynamic', 'mean(log(dist to nearest moving obstacle))', 'Encourages distance from dynamic agents', '1.0'],
+        ['reward_safety_dynamic', 'mean over nearby agents of log(dist to moving obstacle)', 'Encourages distance from dynamic agents', '1.0'],
         ['penalty_smooth', '||v_t − v_{t−1}||₂', 'Penalizes jerky velocity changes', '−0.1'],
         ['penalty_height', 'height violation²', '0 in 2D ground robot (3D drone only)', '−8.0'],
     ]
@@ -110,14 +120,25 @@ add_table(
 body('Total reward formula:', bold=True)
 body('reward = reward_vel + 1.0 + reward_safety_static + reward_safety_dynamic − 0.1·penalty_smooth − 8.0·penalty_height')
 
-body('Terminal conditions:', bold=True)
+body('Terminal conditions — evaluation protocol used by this report:', bold=True)
 add_table(
-    ['Event', 'Condition', 'Note'],
+    ['Event', 'Condition (this 2-D evaluation)', 'Note'],
     [
-        ['Goal reached', 'distance < 0.5 m', 'Episode ends; no explicit +10 bonus'],
-        ['Collision', 'lidar hit within 0.3 m of obstacle', '−50 penalty is commented out in code'],
-        ['Timeout', 'max 2200 steps per episode', 'Training setting'],
-        ['Out of bounds', 'height < 0.2 m or > 4.0 m', '3D drone boundary (N/A for 2D)'],
+        ['Goal reached', 'robot center within 0.3 m of goal', 'Episode ends; no explicit +10 bonus'],
+        ['Collision — static', 'robot center enters an obstacle circle (point robot, no body radius added)', 'Center-to-surface clearance below 0 counts as collision'],
+        ['Collision — robot/robot', 'center distance < 0.3 m between two robots', 'Point-robot check, no body radius added'],
+        ['Timeout', 'max 600 steps (60 s at dt = 0.1 s)', 'Evaluation budget'],
+    ]
+)
+body('The upstream Isaac Sim training environment (reference only; not used by '
+     'this evaluation) used different thresholds:', bold=False)
+add_table(
+    ['Event', 'Upstream training condition', 'Note'],
+    [
+        ['Goal reached', 'distance < 0.5 m', 'training env.py'],
+        ['Static collision', 'LiDAR hit within 0.3 m of obstacle', 'training env.py'],
+        ['Timeout', 'max 2200 steps', 'training train.yaml'],
+        ['Out of bounds', 'height < 0.2 m or > 4.0 m', '3-D drone boundary, N/A in this 2-D adaptation'],
     ]
 )
 
@@ -149,19 +170,39 @@ add_table(
 
 # 5
 h1('5. Three-Scenario Results (30 episodes each)')
+
+def _pct(v):
+    return f'{v}%'
+
+def _time(v):
+    return f'{v} s' if v is not None else '—'
+
+_st = _SUMMARY['static_only']
+_dy = _SUMMARY['dynamic_only']
+_mx = _SUMMARY['mixed']
 add_table(
     ['Scenario', 'Robots', 'Success', 'Collision', 'Timeout', 'Avg Time'],
     [
-        ['A: Static obstacles only', '1', '100.0%', '0.0%', '0.0%', '8.83 s'],
-        ['B: Dynamic (multi-robot)', '3', '100.0%', '0.0%', '0.0%', '19.1 s'],
-        ['C: Mixed (static + dynamic)', '5', '100.0%', '0.0%', '0.0%', '19.1 s'],
+        ['A: Static obstacles only', '1',
+         _pct(_st['success_rate']), _pct(_st['collision_rate']),
+         _pct(_st['timeout_rate']), _time(_st['avg_completion_time'])],
+        ['B: Dynamic (multi-robot)', '3',
+         _pct(_dy['success_rate']), _pct(_dy['collision_rate']),
+         _pct(_dy['timeout_rate']), _time(_dy['avg_completion_time'])],
+        ['C: Mixed (static + dynamic)', '5',
+         _pct(_mx['success_rate']), _pct(_mx['collision_rate']),
+         _pct(_mx['timeout_rate']), _time(_mx['avg_completion_time'])],
     ]
 )
 
 body('Observations:')
-bullet('The policy achieves 100% success across all three scenarios.')
-bullet('Multi-robot scenarios take ~2× longer as robots yield and avoid each other.')
-bullet('Near-miss events (passing within 0.3 m) occur frequently but no collisions.')
+if all(x['success_rate'] == 100.0 for x in (_st, _dy, _mx)):
+    bullet('The policy achieves 100% success across all three scenarios under this protocol.')
+if _st['avg_completion_time'] and _dy['avg_completion_time']:
+    bullet(f'Multi-robot scenarios take longer ({_dy["avg_completion_time"]} s vs '
+           f'{_st["avg_completion_time"]} s) as robots yield and avoid each other.')
+bullet('Near-miss events (passing within 0.3 m of an obstacle surface) may occur '
+       'without a collision being logged under the point-robot criterion above.')
 
 # 6
 h1('6. Code Reference')
@@ -177,7 +218,7 @@ add_table(
     ]
 )
 
-out = os.path.join(OUT, 'NavRL_Homework_Report_Verified.docx')
+out = os.path.join(OUT, 'NavRL_Homework_Report.docx')
 doc.save(out)
 print(f'Saved: {out}')
 print(f'Size: {os.path.getsize(out)} bytes')

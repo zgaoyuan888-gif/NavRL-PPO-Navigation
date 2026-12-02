@@ -87,18 +87,22 @@ summary to `navrl_hw_results.json`.
 | Per-scenario metrics | `summarize_static()` / `summarize_multi()` | 62–77 / 79–94 | Success, collision, timeout, avg time, avg path length |
 
 The script computes success / collision / timeout rates, average completion time
-and average path length, then writes `navrl_hw_results.json`. All paths are
-repo-relative; no machine-specific absolute path is used.
+and average path length, then writes `navrl_hw_results.json`: a `summary` block
+plus per-episode records for all three scenarios (`static_episodes`,
+`dynamic_episodes`, `mixed_episodes`; heavy trajectory / obstacle arrays are
+stripped from the JSON). All paths are repo-relative; no machine-specific
+absolute path is used.
 
 ### 2.3 Figure and report generators — NEW
 
 | Script | Segment / function | What it does | Purpose |
 |---|---|---|---|
 | `gen_charts.py` | `box()` helper (line 25); figure blocks 1–5, lines 21–164 (`fig1_network` … `fig5_trajectory`) | Draws the network architecture, state–action pipeline, reward terms, scenario comparison bar chart and trajectory illustration into `figures/`. | Reproduce the figures from the evaluation protocol and the recorded results. |
-| `gen_verified_report.py` | Helpers `sr / title / h1 / body / bullet / add_table / add_image` (lines 26–60); report sections 1–6 (lines 73–176) | Builds the Word report — system overview, state/action space, reward, hyperparameters, three-scenario results, code reference — and writes `NavRL_Homework_Report_Verified.docx` from the numbers in `navrl_hw_results.json`. | Produce the written report that matches the recorded results. |
+| `gen_verified_report.py` | Helpers `sr / title / h1 / body / bullet / add_table / add_image`; report sections 1–6 | Builds the Word report — system overview, state/action space, reward, hyperparameters, three-scenario results, code reference. The section-5 table is populated from `navrl_hw_results.json` (no metric is hard-coded); writes `NavRL_Homework_Report.docx`. | Produce the written report that matches the recorded results. |
+| `render_videos.py` | `_render_single()` / `_render_multi()` replay one deterministic episode per scenario; `_write_clips()` encodes MP4 + GIF | Re-renders the per-scenario demo clips into `videos/` from trajectories the headless harness already computed. | Make the demo clips reproducible from repository code. |
 
 Neither generator changes the policy, the environment or the recorded metrics;
-they only render figures and a document from the protocol and the JSON output.
+they only render figures, a document and clips from the protocol and the JSON output.
 
 ### 2.4 Generated artefacts
 
@@ -142,7 +146,7 @@ reward block inside `_compute_state_and_obs()`.
 | Reward term | Code location | Definition |
 |---|---|---|
 | `R_static` | line 549 | mean over beams of `log(clip(d, 1e-6, 4.0))` |
-| `R_dyn` | line 554 | `log(clip(d_nearest, 1e-6, 4.0))`, nearest moving agent |
+| `R_dyn` | line 554 | mean over the packed nearby agents of `log(clip(d, 1e-6, 4.0))` |
 | `R_vel` | line 558 | `v · (g − p) / ‖g − p‖` |
 | `P_smooth` | line 561 | `‖v_t − v_{t−1}‖₂`, weight −0.1 |
 | `P_height` | lines 564–566 | height-violation squared, weight −8.0 |
@@ -171,9 +175,10 @@ pip install -r requirements.txt
 python run_hw_eval.py        # 30 episodes × 3 scenarios -> navrl_hw_results.json
 ```
 
-Optional figure / report regeneration:
+Optional figure / report / clip regeneration:
 
 ```bash
-python gen_charts.py          # -> figures/
-python gen_verified_report.py # -> NavRL_Homework_Report_Verified.docx
+python gen_charts.py          # -> figures/ (reads navrl_hw_results.json)
+python gen_verified_report.py # -> NavRL_Homework_Report.docx (reads navrl_hw_results.json)
+python render_videos.py       # -> videos/scenario_{A,B,C}_*.mp4 / .gif
 ```

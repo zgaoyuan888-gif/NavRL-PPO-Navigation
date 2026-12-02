@@ -106,14 +106,25 @@ summary = {
 print("\n===== SUMMARY =====")
 print(json.dumps(summary, indent=2))
 
+def _strip(e, drop):
+    return {k: v for k, v in e.items() if k not in drop}
+
+
 out = os.path.join(THIS_DIR, "navrl_hw_results.json")
 with open(out, "w") as f:
     json.dump(
         {
             "summary": summary,
             "static_episodes": [
-                {k: v for k, v in e.items() if k not in ("trajectory", "obstacles")}
-                for e in static_results
+                _strip(e, ("trajectory", "obstacles")) for e in static_results
+            ],
+            "dynamic_episodes": [
+                _strip(e, ("trajectories", "goals", "obstacles"))
+                for e in dynamic_results
+            ],
+            "mixed_episodes": [
+                _strip(e, ("trajectories", "goals", "obstacles"))
+                for e in mixed_results
             ],
         },
         f, indent=2,
