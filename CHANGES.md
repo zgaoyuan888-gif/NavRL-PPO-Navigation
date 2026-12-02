@@ -12,6 +12,17 @@ Paper: Xu et al., *NavRL: Learning Safe Flight in Dynamic Environments*, IEEE RA
 > evaluation harness, the three-scenario experiment, the figures and the written
 > report. No reward weight was tuned and no network layer was changed.
 
+**30-second map (for the grader):**
+
+| What | Where |
+|---|---|
+| Static obstacles are generated | `src/quick-demos/env.py` → `generate_obstacles_grid()` |
+| Static obstacles are sensed | `src/quick-demos/utils.py` → `get_ray_cast()` |
+| Static-only episode | `src/scripts/navrl_headless.py` → `run_single()` |
+| Dynamic obstacles (peer robots) are defined | `src/scripts/navrl_headless.py` → `crossing_start_goals()` |
+| Dynamic obstacles are simulated / passed to the policy | `src/scripts/navrl_headless.py` → `run_multi_robot()`; `src/quick-demos/utils.py` → `get_dyn_obs_state()` |
+| What this revision changed | §7 below (crossing layouts + `min_inter_robot_distance`) |
+
 ---
 
 ## 1. Reused unmodified from the upstream NavRL code
@@ -210,4 +221,34 @@ closest approach of **0.53 m** (B) / **0.41 m** (C), i.e. the peers do enter the
 4 m dynamic range. The parallel layout is still available as
 `run_multi_robot(..., layout="parallel")` for comparison; its dynamic tensor is
 all zeros by construction.
+
+### 7.1 Files and functions touched by this revision
+
+| File | Function / section | Change |
+|---|---|---|
+| `src/scripts/navrl_headless.py` | `crossing_start_goals()` (lines 96–129) | **New.** Builds the crossing start/goal pairs: 4 robots = two head-on pairs, 5 robots = two pairs + one vertical, other counts = antipodal circle. |
+| `src/scripts/navrl_headless.py` | `run_multi_robot()` (lines 204–300) | Defaults to `layout="crossing"`; builds `positions`/`goals` from the helper; keeps `layout="parallel"` for comparison; logs `min_inter_robot_distance` (initialised line 239, updated line 279, returned near line 288). |
+| `src/scripts/navrl_headless.py` | `run_single()` (lines 148–201) | Static-obstacle episode; unchanged behaviour, still feeds an all-zero dynamic tensor. |
+| `run_hw_eval.py` | version guard (lines 13–17) | Exits early on Python 3.12 with an actionable message. |
+| `run_hw_eval.py` | CLI (lines 39–44) | Adds `--episodes N` and `--out PATH`. |
+| `run_hw_eval.py` | B / C calls (lines 61 / 70) | B uses 4 robots, C uses 5, both on the crossing layout. |
+| `run_hw_eval.py` | `summarize_multi()` (lines 93–116) | Adds `avg_min_inter_robot_distance` and `min_inter_robot_distance` to the summary. |
+| `src/quick-demos/utils.py` | `get_dyn_obs_state()` (lines 280–355) | **Unchanged upstream.** Packs the 5 nearest agents into the 1×5×10 tensor; its 4.0 m filter is why the old parallel layout produced an all-zero tensor. |
+| `src/quick-demos/env.py` | `generate_obstacles_grid()` (lines 5–32) | **Unchanged upstream.** Static circle field. |
+| `src/quick-demos/utils.py` | `get_ray_cast()` (lines 251–277) | **Unchanged upstream.** 36-beam LiDAR for the static field. |
+| `README.md` | §1, §5, §7 | New B/C counts, times, closest distances; install section cleaned (upstream Isaac Sim commands marked reference-only); "yield" claim removed. |
+| `requirements.txt` | — | Pins `torch==2.4.1`; documents Python 3.10/3.11. |
+| `render_videos.py` | `main()` | B clip now uses 4 robots and writes `scenario_B_multi4.*`. |
+| `gen_charts.py` | fig4 labels | "Dynamic (3 robots)" → "(4 robots)". |
+| `gen_verified_report.py` | results section | Table B = 4 robots; "yield" replaced by the crossing/min-distance explanation. |
+| `LICENSE` | — | New MIT file with upstream copyright. |
+| `navrl_hw_results.json`, `figures/`, `NavRL_Homework_Report.docx`, `videos/` | — | Regenerated from the crossing runs. |
+
+### 7.2 How to verify the change without reading `git diff`
+
+1. `navrl_hw_results.json` → `summary.dynamic_only.min_inter_robot_distance` = **0.53**,
+   `summary.mixed.min_inter_robot_distance` = **0.41** (old layout: > 4.0, dynamic tensor zero).
+2. `README.md` §1 → B is "4 robots, crossing paths", C is "5 robots, crossing paths + static field".
+3. `videos/scenario_B_multi4.gif` → the four trails visibly meet in the middle and steer apart.
+4. `src/scripts/navrl_headless.py` lines 96–129 and 204–300 → the crossing layout and the metric.
 

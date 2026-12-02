@@ -200,7 +200,7 @@ NavRL-PPO-Navigation/
 
 ## 7. Installation and evaluation
 
-### 7.1 Where the environment comes from
+### 7.1 Upstream reference — **not needed, do not run**
 
 This repository bundles a copy of the upstream deployment `quick-demos/`; the full
 upstream Isaac Sim training base is not shipped here.
@@ -210,13 +210,12 @@ upstream Isaac Sim training base is not shipped here.
 - The evaluation environment needs **no Isaac Sim** — only the Python dependencies in
   `requirements.txt` plus the bundled `quick-demos/`.
 
-> **Reference only — not required to run this repository.** The commands below recreate the
-> upstream deployment environment for the official GUI demos; the evaluation in §7.2 needs only
-> `requirements.txt` and the bundled `quick-demos/`.
+> **REFERENCE ONLY — DO NOT RUN.** The block below is documentation of the upstream GUI
+> setup, not an installation step for this repository. It needs Isaac Sim, a display and a
+> conda environment. The only installation procedure for this project is §7.2.
 
 ```bash
-# (upstream reference) clone NavRL, create the deployment conda env,
-# and launch the three official GUI demos (needs a display)
+# Reference only: upstream NavRL GUI setup (not required; do not run).
 git clone https://github.com/Zhefan-Xu/NavRL.git
 cd NavRL/isaac-training
 bash setup_deployment.sh
@@ -225,14 +224,9 @@ cd ../quick-demos
 python simple-navigation.py
 ```
 
-### 7.2 This repository
+### 7.2 Install and run this repository
 
-Requires **Python 3.10**. Install the dependencies from `requirements.txt` (no Isaac Sim):
-
-> **Python 3.10 or 3.11 is required.** `torchrl==0.4.0` has no cp312 wheel on
-> Windows/Linux, so `pip install -r requirements.txt` fails on Python 3.12. This is
-> not a pip package: install the dependencies with `requirements.txt`, do not run
-> `pip install .`.
+Requires **Python 3.10 or 3.11**; the evaluation needs no Isaac Sim.
 
 ```bash
 git clone https://github.com/zgaoyuan888-gif/NavRL-PPO-Navigation.git
@@ -247,8 +241,7 @@ python run_hw_eval.py                # 30 episodes × 3 scenarios → navrl_hw_r
 
 `run_hw_eval.py` and `src/scripts/navrl_headless.py` resolve all paths relative to the
 repository root; the `sys.path` entries point at `src/quick-demos/` and `src/scripts/`, so no
-machine-specific path needs to be edited. The three official GUI demos can still be run from
-`src/quick-demos/` if a display is available.
+machine-specific path needs to be edited. The evaluation above runs headless and needs no display.
 
 To re-render the demo clips from the recorded episodes:
 
