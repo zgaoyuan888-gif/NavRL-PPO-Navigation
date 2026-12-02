@@ -53,36 +53,39 @@ path length, clearance) can be logged to JSON.
 - `utils.get_robot_state`, `utils.get_ray_cast`, `utils.get_dyn_obs_state`
 - `agent.Agent`
 
-**Sections added in this file:**
+**Sections added in this file (line numbers refer to this file):**
 
-| Section | What it does |
-|---|---|
-| `DEFAULT_CFG` | Map size, obstacle radius 0.3–0.5 m, 36-beam LiDAR, `dt = 0.1 s`, 600-step (60 s) timeout. Values mirror the official demos. |
-| `set_seed()` | Deterministic seeding for `random`, `numpy`, `torch`. |
-| `clearance()` | Distance from robot center to the nearest obstacle surface. |
-| `build_scenario()` | Reproduces obstacle / start / goal generation of the demos. |
-| `single_robot_step()` | One policy inference + integration, mirroring `update()` in the demos. |
-| `run_single()` | **Static-obstacle episode.** The dynamic-obstacle tensor is kept at zeros; only the static circle field sensed by the LiDAR matters. |
-| `run_multi_robot()` | **Dynamic-obstacle episode.** Peer robots are fed to the policy through `get_dyn_obs_state()`, which builds the 1×5×10 dynamic-obstacle tensor; the static field is still sensed by the LiDAR. |
+| Section | Lines | What it does | Why it was added |
+|---|---|---|---|
+| imports + repo-relative `sys.path` | 28–45 | Put `src/quick-demos/` first on the path; pull in `env`, `utils`, `agent`. | The demos rely on the working directory; a headless runner needs explicit, machine-independent import paths. |
+| `DEFAULT_CFG` | 51–63 | Map size, obstacle radius 0.3–0.5 m, 36-beam LiDAR, `dt = 0.1 s`, 600-step (60 s) timeout. Values mirror the official demos. | One place to hold the evaluation protocol constants. |
+| `set_seed()` | 66–70 | Deterministic seeding for `random`, `numpy`, `torch`. | Make episodes reproducible seed by seed. |
+| `clearance()` | 72–78 | Distance from robot center to the nearest obstacle surface. | Log minimum clearance per episode. |
+| `build_scenario()` | 80–95 | Reproduces obstacle / start / goal generation of the demos. | Reuse the official sampling instead of reimplementing it. |
+| `single_robot_step()` | 97–111 | One policy inference + integration, mirroring `update()` in the demos. | Shared step used by the single-robot loop. |
+| `run_single()` | 113–167 | **Static-obstacle episode.** The dynamic-obstacle tensor is kept at zeros; only the static circle field sensed by the LiDAR matters. | Provide the static-obstacle scenario the assignment requires. |
+| `run_multi_robot()` | 169–237 | **Dynamic-obstacle episode.** Peer robots are fed to the policy through `get_dyn_obs_state()`, which builds the 1×5×10 dynamic-obstacle tensor; the static field is still sensed by the LiDAR. | Provide the dynamic / multi-robot scenario the assignment requires. |
 
 **What was changed here versus the demos:** only the visualization front-end and
 the metric logging. The observation, the network call, the action clipping and
-the integration step are the same as the official `update()`.
+the integration step are the same as the official `update()`. No upstream module
+in `src/quick-demos/` was edited.
 
 ### 2.2 `run_hw_eval.py` — NEW 30-episode × 3-scenario runner
 
 **Purpose.** Instantiate the `Agent`, run the three scenarios and write the
 summary to `navrl_hw_results.json`.
 
-| Scenario | Function called | Setting |
-|---|---|---|
-| A — static obstacles | `run_single()` | 1 robot, seeds 0–29 |
-| B — dynamic obstacles | `run_multi_robot()` | 3 robots, seeds 0–29 |
-| C — mixed obstacles | `run_multi_robot()` | 5 robots, seeds 1000–1029 |
+| Scenario | Function called | Lines in `run_hw_eval.py` | Setting |
+|---|---|---|---|
+| A — static obstacles | `run_single()` | 34–41 | 1 robot, seeds 0–29 |
+| B — dynamic obstacles | `run_multi_robot()` | 43–50 | 3 robots, seeds 0–29 |
+| C — mixed obstacles | `run_multi_robot()` | 52–59 | 5 robots, seeds 1000–1029 |
+| Per-scenario metrics | `summarize_static()` / `summarize_multi()` | 62–77 / 79–94 | Success, collision, timeout, avg time, avg path length |
 
 The script computes success / collision / timeout rates, average completion time
-and average path length. All paths are repo-relative; no machine-specific
-absolute path is used.
+and average path length, then writes `navrl_hw_results.json`. All paths are
+repo-relative; no machine-specific absolute path is used.
 
 ### 2.3 `gen_charts.py`, `gen_verified_report.py` — NEW generators
 
@@ -101,31 +104,14 @@ and `navrl_hw_results.json` are outputs of the scripts above, not source code.
 
 ## 3. Where the static obstacles and dynamic obstacles are in the code
 
-### Static obstacles
+| Obstacle type | Generation | Sensing / packing | Episode loop | Official GUI counterpart |
+|---|---|---|---|---|
+| **Static obstacles** | `generate_obstacles_grid()` in `src/quick-demos/env.py` — grid field of static circles, radius 0.3–0.5 m. | `get_ray_cast()` in `src/quick-demos/utils.py` — 36-beam LiDAR returning the static-clearance tensor. | `run_single()` in `src/scripts/navrl_headless.py` (lines 113–167); the dynamic-obstacle tensor is `torch.zeros((1, 1, 5, 10))`, so no moving agent is supplied. | `src/quick-demos/simple-navigation.py`, `random-navigation.py` |
+| **Dynamic obstacles** | Peer robots in the multi-robot scenarios (B: 3 robots, C: 5 robots); no separately authored moving actor objects. | `get_dyn_obs_state()` in `src/quick-demos/utils.py` — packs the 5 nearest agents into the 1×5×10 tensor (relative position, 2-D distance, z distance, local velocity, width/height hints). | `run_multi_robot()` in `src/scripts/navrl_headless.py` (lines 169–237); every robot calls `get_dyn_obs_state()` with the others' positions/velocities, then `agent.plan(state, static_obs, dyn_obs, direction)`. | `src/quick-demos/multi-robot-navigation.py` |
 
-- **Obstacle generation:** `generate_obstacles_grid()` in
-  `src/quick-demos/env.py` — a grid field of static circles, radius 0.3–0.5 m.
-- **Sensing:** `get_ray_cast()` in `src/quick-demos/utils.py` — the 36-beam
-  LiDAR that returns the static-clearance tensor used by the policy.
-- **Episode loop:** `run_single()` in `src/scripts/navrl_headless.py`. The
-  dynamic-obstacle tensor is created as `torch.zeros((1, 1, 5, 10))`, so no
-  moving agent is supplied to the policy in this scenario.
-- **Official GUI counterpart:** `src/quick-demos/simple-navigation.py` and
-  `random-navigation.py`.
-
-### Dynamic obstacles
-
-- **Peer robot state packing:** `get_dyn_obs_state()` in
-  `src/quick-demos/utils.py` — packs the 5 nearest agents into the 1×5×10
-  dynamic-obstacle tensor (relative position, 2-D distance, z distance, local
-  velocity, width/height hints).
-- **Episode loop:** `run_multi_robot()` in `src/scripts/navrl_headless.py`.
-  Every robot calls `get_dyn_obs_state()` with the other robots' positions and
-  velocities, then `agent.plan(state, static_obs, dyn_obs, direction)`.
-- **Official GUI counterpart:** `src/quick-demos/multi-robot-navigation.py`.
-- In this project the "dynamic obstacles" are the other robots in the multi-robot
-  scenarios (B: 3 robots, C: 5 robots); there are no separately authored moving
-  actor objects.
+> Note: in this project the "dynamic obstacles" are the other robots in the
+> multi-robot scenarios; the static circle field is still sensed by the LiDAR in
+> every scenario.
 
 ---
 

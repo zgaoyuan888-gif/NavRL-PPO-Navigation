@@ -9,6 +9,26 @@ described here.
 > reused unmodified from upstream NavRL, which files were added for this assignment, and where
 > the static obstacles and dynamic obstacles are located in the code.
 
+## Quick Start — install & run
+
+```bash
+git clone https://github.com/zgaoyuan888-gif/NavRL-PPO-Navigation.git
+cd NavRL-PPO-Navigation
+pip install -r requirements.txt      # inference only; no Isaac Sim required
+python run_hw_eval.py                 # 30 episodes × 3 scenarios → navrl_hw_results.json
+```
+
+| Looking for | File / function |
+|---|---|
+| Entry script, 30-episode runner | [`run_hw_eval.py`](run_hw_eval.py) |
+| Headless evaluation harness | [`src/scripts/navrl_headless.py`](src/scripts/navrl_headless.py) |
+| **Static-obstacle** episode | `run_single()` in `src/scripts/navrl_headless.py` |
+| **Dynamic-obstacle** episode | `run_multi_robot()` in `src/scripts/navrl_headless.py` |
+| Static obstacle generation / LiDAR | `src/quick-demos/env.py` · `src/quick-demos/utils.py` |
+| Dynamic-obstacle packing | `src/quick-demos/utils.py` → `get_dyn_obs_state()` |
+| Pretrained weights | `checkpoints/` · `src/quick-demos/ckpts/` |
+| Raw results & written report | `navrl_hw_results.json` · `NavRL_Homework_Report_Verified.docx` |
+
 | Scenario | Robots | Obstacle field | Episodes | Success | Collision |
 |---|---|---|---|---|---|
 | **A** static | 1 | grid field of static circles, r = 0.3–0.5 m | 30 (seeds 0–29) | 100 % | 0 % |
