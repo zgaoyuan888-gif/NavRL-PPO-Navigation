@@ -242,7 +242,13 @@ policy or the environment was changed for the recording.
 
 ---
 
+## 8. Scope and limitations
 
+1. **No training.** Only the released checkpoint is evaluated; there is no reward curve over
+   training episodes because no training was run.
+2. **2-D adaptation.** `P_height` is inactive and the action is projected to the plane; the policy
+   itself was trained in 3-D.
+3. **"Dynamic" here means other robots.** Scenarios B and C feed the other robots into the
    1 × 5 × 10 dynamic-obstacle tensor.
 4. **Collision definition.** A collision is logged when the robot centre enters an obstacle circle;
    no safety margin is added and robot–robot collisions use a 0.3 m centre distance, which is more
