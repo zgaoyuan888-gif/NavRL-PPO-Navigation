@@ -32,7 +32,7 @@ Full demo (84 s, 960 × 960, title card + four segments + summary):
 
 [full-quality MP4](videos/scenario_B_multi3.mp4)
 
-### C — 5 robots, mixed obstacles (19.0 s, 5/5 reached)
+### C — 5 robots, mixed obstacles (19.1 s, 5/5 reached)
 ![Scenario C](videos/scenario_C_multi5.gif)
 
 [full-quality MP4](videos/scenario_C_multi5.mp4)
