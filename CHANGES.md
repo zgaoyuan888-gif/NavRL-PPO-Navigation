@@ -33,6 +33,10 @@ Paper: Xu et al., *NavRL: Learning Safe Flight in Dynamic Environments*, IEEE RA
 The seven files in `src/quick-demos/` are byte-identical to the upstream
 `quick-demos/` folder; no line in them was edited.
 
+**Upstream original vs this repo:** the seven files above match the upstream
+source line-for-line; every file listed in §2 was added for this assignment,
+and no upstream source file was edited.
+
 ---
 
 ## 2. Files added by the student (the actual project work)
@@ -86,13 +90,15 @@ The script computes success / collision / timeout rates, average completion time
 and average path length, then writes `navrl_hw_results.json`. All paths are
 repo-relative; no machine-specific absolute path is used.
 
-### 2.3 `gen_charts.py`, `gen_verified_report.py` — NEW generators
+### 2.3 Figure and report generators — NEW
 
-- `gen_charts.py` produces the figures in `figures/` (network, pipeline, reward,
-  results, trajectories).
-- `gen_verified_report.py` produces the written Word report
-  (`NavRL_Homework_Report_Verified.docx`), using the numbers from
-  `navrl_hw_results.json`.
+| Script | Segment / function | What it does | Purpose |
+|---|---|---|---|
+| `gen_charts.py` | `box()` helper (line 25); figure blocks 1–5, lines 21–164 (`fig1_network` … `fig5_trajectory`) | Draws the network architecture, state–action pipeline, reward terms, scenario comparison bar chart and trajectory illustration into `figures/`. | Reproduce the figures from the evaluation protocol and the recorded results. |
+| `gen_verified_report.py` | Helpers `sr / title / h1 / body / bullet / add_table / add_image` (lines 26–60); report sections 1–6 (lines 73–176) | Builds the Word report — system overview, state/action space, reward, hyperparameters, three-scenario results, code reference — and writes `NavRL_Homework_Report_Verified.docx` from the numbers in `navrl_hw_results.json`. | Produce the written report that matches the recorded results. |
+
+Neither generator changes the policy, the environment or the recorded metrics;
+they only render figures and a document from the protocol and the JSON output.
 
 ### 2.4 Generated artefacts
 
@@ -111,6 +117,20 @@ and `navrl_hw_results.json` are outputs of the scripts above, not source code.
 > Note: in this project the "dynamic obstacles" are the other robots in the
 > multi-robot scenarios; the static circle field is still sensed by the LiDAR in
 > every scenario.
+
+### Static obstacles — defined / generated / detected
+
+- **Defined & generated:** `env.generate_obstacles_grid()` in `src/quick-demos/env.py` — static circles, radius 0.3–0.5 m, placed on the obstacle grid.
+- **Detected / sensed:** `utils.get_ray_cast()` in `src/quick-demos/utils.py` — 36-beam LiDAR that returns the static-clearance tensor fed to the policy.
+- **Used in:** `run_single()` in `src/scripts/navrl_headless.py` (lines 113–167); the dynamic-obstacle tensor stays at zeros.
+- **Encapsulation / adjustment:** the upstream obstacle generation and LiDAR are reused unchanged; the added headless code only wraps them in a deterministic step loop. No new static-obstacle model was authored.
+
+### Dynamic obstacles — defined / updated / passed to the policy
+
+- **Defined:** peer robots in `run_multi_robot()` (`src/scripts/navrl_headless.py`, lines 169–237) — scenario B 3 robots, scenario C 5 robots; there are no separate moving actor objects.
+- **Updated:** each robot's position and velocity are integrated every step; the peer positions and velocities are collected for the packing call.
+- **Packed & passed:** `utils.get_dyn_obs_state()` in `src/quick-demos/utils.py` builds the 1×5×10 dynamic-obstacle tensor; `agent.plan(state, static_obs, dyn_obs, direction)` receives it.
+- **Encapsulation / adjustment:** the upstream packing function is reused unchanged; the added headless code supplies the peer list per step. No new dynamic-obstacle simulator was authored.
 
 ---
 

@@ -13,7 +13,7 @@ protocol described here.
 ```bash
 git clone https://github.com/zgaoyuan888-gif/NavRL-PPO-Navigation.git
 cd NavRL-PPO-Navigation
-pip install -r requirements.txt      # no Isaac Sim required
+pip install -r requirements.txt      # Python 3.10; no Isaac Sim required
 python run_hw_eval.py                 # 30 episodes × 3 scenarios → navrl_hw_results.json
 ```
 
@@ -200,28 +200,29 @@ upstream Isaac Sim training base is not shipped here.
 - The evaluation environment needs **no Isaac Sim** — only the Python dependencies in
   `requirements.txt` plus the bundled `quick-demos/`.
 
-```bash
-# 1) clone upstream
-git clone https://github.com/Zhefan-Xu/NavRL.git
-cd NavRL
+> **Reference only — not required to run this repository.** The commands below recreate the
+> upstream deployment environment for the official GUI demos; the evaluation in §7.2 needs only
+> `requirements.txt` and the bundled `quick-demos/`.
 
-# 2) create the deployment conda environment (env name: NavRL)
-cd isaac-training
+```bash
+# (upstream reference) clone NavRL, create the deployment conda env,
+# and launch the three official GUI demos (needs a display)
+git clone https://github.com/Zhefan-Xu/NavRL.git
+cd NavRL/isaac-training
 bash setup_deployment.sh
 conda activate NavRL
-
-# 3) sanity check with the three official GUI demos (needs a display)
 cd ../quick-demos
 python simple-navigation.py
 ```
 
 ### 7.2 This repository
 
+Requires **Python 3.10**. Install the dependencies from `requirements.txt` (no Isaac Sim):
+
 ```bash
 git clone https://github.com/zgaoyuan888-gif/NavRL-PPO-Navigation.git
 cd NavRL-PPO-Navigation
 
-# dependencies (no Isaac Sim required)
 pip install -r requirements.txt
 
 # checkpoint is already included in checkpoints/ and src/quick-demos/ckpts/
