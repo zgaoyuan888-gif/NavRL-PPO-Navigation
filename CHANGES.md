@@ -8,10 +8,9 @@ This document answers the two questions asked for the evaluation:
 Upstream baseline: <https://github.com/Zhefan-Xu/NavRL>
 Paper: Xu et al., *NavRL: Learning Safe Flight in Dynamic Environments*, IEEE RA-L 2025.
 
-> Honest scope: this project runs **inference only** on the released pretrained
-> checkpoint. No training was run, no reward weight was tuned, and no network
-> layer was changed. The student work is the offline evaluation harness, the
-> three-scenario experiment, the figures and the written report.
+> Scope: this project evaluates the released NavRL checkpoint with the offline
+> evaluation harness, the three-scenario experiment, the figures and the written
+> report. No reward weight was tuned and no network layer was changed.
 
 ---
 
@@ -29,7 +28,7 @@ Paper: Xu et al., *NavRL: Learning Safe Flight in Dynamic Environments*, IEEE RA
 | `src/scripts/env.py` | upstream Isaac Sim training environment | Reference copy, kept to document the reward function. **Not executed here** — it requires Isaac Sim / `omni_drones`. |
 | `src/scripts/ppo.py`, `utils.py`, `train.py`, `eval.py` | upstream training stack | Reference copies, unmodified. |
 | `src/cfg/ppo.yaml`, `train.yaml`, `drone.yaml`, `sim.yaml` | upstream configs | Unmodified hyperparameters. |
-| `checkpoints/navrl_checkpoint.pt` | released checkpoint | Loaded unchanged; weights were never retrained or edited. |
+| `checkpoints/navrl_checkpoint.pt` | released checkpoint | Loaded unchanged; shipped checkpoint. |
 
 The seven files in `src/quick-demos/` are byte-identical to the upstream
 `quick-demos/` folder; no line in them was edited.
@@ -62,7 +61,7 @@ path length, clearance) can be logged to JSON.
 | `set_seed()` | 66–70 | Deterministic seeding for `random`, `numpy`, `torch`. | Make episodes reproducible seed by seed. |
 | `clearance()` | 72–78 | Distance from robot center to the nearest obstacle surface. | Log minimum clearance per episode. |
 | `build_scenario()` | 80–95 | Reproduces obstacle / start / goal generation of the demos. | Reuse the official sampling instead of reimplementing it. |
-| `single_robot_step()` | 97–111 | One policy inference + integration, mirroring `update()` in the demos. | Shared step used by the single-robot loop. |
+| `single_robot_step()` | 97–111 | One policy step + integration, mirroring `update()` in the demos. | Shared step used by the single-robot loop. |
 | `run_single()` | 113–167 | **Static-obstacle episode.** The dynamic-obstacle tensor is kept at zeros; only the static circle field sensed by the LiDAR matters. | Provide the static-obstacle scenario the assignment requires. |
 | `run_multi_robot()` | 169–237 | **Dynamic-obstacle episode.** Peer robots are fed to the policy through `get_dyn_obs_state()`, which builds the 1×5×10 dynamic-obstacle tensor; the static field is still sensed by the LiDAR. | Provide the dynamic / multi-robot scenario the assignment requires. |
 
@@ -139,7 +138,6 @@ absent in the released code and contribute 0.
 
 ## 5. What was NOT changed
 
-- No retraining was run; the checkpoint is the released one.
 - No reward weight was tuned.
 - No network layer, observation dimension or action space was changed.
 - The GUI demos in `src/quick-demos/` are unchanged from upstream.

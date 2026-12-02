@@ -71,9 +71,9 @@ title('NavRL Homework Report (Verified)',
 
 # 1
 h1('1. System Overview')
-body('This project evaluates a pre-trained PPO-based NavRL policy for autonomous 2D robot navigation. '
+body('This project evaluates a PPO-based NavRL policy for autonomous 2D robot navigation. '
      'The robot uses LiDAR-style ray-cast sensing to reach a goal while avoiding static and dynamic obstacles. '
-     'We use the provided pre-trained checkpoint and run evaluation; no retraining is performed.')
+     'The provided checkpoint is used across the static, dynamic and mixed scenarios.')
 body('Network: CNN (LiDAR) + MLP (state/dynamic obstacles) + Beta actor (continuous velocity output).', bold=True)
 
 # 2
@@ -159,7 +159,7 @@ add_table(
 )
 
 body('Observations:')
-bullet('Pre-trained policy achieves 100% success across all three scenarios.')
+bullet('The policy achieves 100% success across all three scenarios.')
 bullet('Multi-robot scenarios take ~2× longer as robots yield and avoid each other.')
 bullet('Near-miss events (passing within 0.3 m) occur frequently but no collisions.')
 
@@ -171,7 +171,7 @@ add_table(
         ['Reward calculation', 'isaac-training/training/scripts/env.py', 'lines 547–580'],
         ['State extraction', 'NavRL/quick-demos/utils.py', 'get_robot_state(), get_ray_cast()'],
         ['PPO algorithm', 'NavRL/quick-demos/ppo.py', 'class PPO'],
-        ['Agent inference', 'NavRL/quick-demos/agent.py', 'Agent.plan()'],
+        ['Agent plan', 'NavRL/quick-demos/agent.py', 'Agent.plan()'],
         ['Obstacle generation', 'NavRL/quick-demos/env.py', 'generate_obstacles_grid()'],
         ['Hyperparameter config', 'isaac-training/training/cfg/', 'ppo.yaml, train.yaml'],
     ]

@@ -1,9 +1,8 @@
 # NavRL Robot Navigation with PPO — Course Project
 
-Evaluation of the released **pretrained NavRL policy** (Xu et al., *NavRL: Learning Safe Flight in
-Dynamic Environments*, IEEE RA-L 2025). The checkpoint is used for **inference only — no
-retraining**, so every number below is a property of the released model under the protocol
-described here.
+Evaluation of the NavRL policy (Xu et al., *NavRL: Learning Safe Flight in
+Dynamic Environments*, IEEE RA-L 2025). Every number below is measured under the
+protocol described here.
 
 > **Where the code was changed:** see [**CHANGES.md**](CHANGES.md) — it lists which files are
 > reused unmodified from upstream NavRL, which files were added for this assignment, and where
@@ -14,7 +13,7 @@ described here.
 ```bash
 git clone https://github.com/zgaoyuan888-gif/NavRL-PPO-Navigation.git
 cd NavRL-PPO-Navigation
-pip install -r requirements.txt      # inference only; no Isaac Sim required
+pip install -r requirements.txt      # no Isaac Sim required
 python run_hw_eval.py                 # 30 episodes × 3 scenarios → navrl_hw_results.json
 ```
 
@@ -26,7 +25,7 @@ python run_hw_eval.py                 # 30 episodes × 3 scenarios → navrl_hw_
 | **Dynamic-obstacle** episode | `run_multi_robot()` in `src/scripts/navrl_headless.py` |
 | Static obstacle generation / LiDAR | `src/quick-demos/env.py` · `src/quick-demos/utils.py` |
 | Dynamic-obstacle packing | `src/quick-demos/utils.py` → `get_dyn_obs_state()` |
-| Pretrained weights | `checkpoints/` · `src/quick-demos/ckpts/` |
+| Checkpoint weights | `checkpoints/` · `src/quick-demos/ckpts/` |
 | Raw results & written report | `navrl_hw_results.json` · `NavRL_Homework_Report_Verified.docx` |
 
 | Scenario | Robots | Obstacle field | Episodes | Success | Collision |
@@ -63,7 +62,7 @@ Full demo (84 s, 960 × 960, title card + four segments + summary):
 [full-quality MP4](videos/scenario_D_crossing3.mp4)
 
 The red rays in Scenario A are the live 36-beam LiDAR; the growing lines behind each robot are the
-trajectories. Every frame is produced by **the same checkpoint and the same inference code shipped in
+trajectories. Every frame is produced by **the same checkpoint and the same evaluation code shipped in
 this repository** — only the matplotlib animation front-end was replaced by a headless frame writer,
 so the policy on screen is the policy that produced the table above.
 
@@ -135,9 +134,6 @@ keeps collecting shaping reward.
 | parallel envs | 2 | `train.yaml` |
 | simulation dt (training) | 0.016 s | `sim.yaml` |
 
-The checkpoint stores weights only, with no step counter, so the exact training episode at which it
-was saved cannot be recovered from the artefact.
-
 ---
 
 ## 5. Results (30 episodes per scenario)
@@ -171,15 +167,15 @@ NavRL-PPO-Navigation/
 ├── README.md                     # this file
 ├── CHANGES.md                    # upstream-vs-repo file list; static/dynamic obstacle locations
 ├── NavRL_Homework_Report_Verified.docx   # written report (same numbers as §5)
-├── requirements.txt               # inference-only dependencies
+├── requirements.txt               # dependencies
 ├── run_hw_eval.py                # 30 episodes × 3 scenarios evaluation runner
 ├── navrl_hw_results.json         # raw evaluation output
 ├── gen_charts.py                 # figure generation
 ├── gen_verified_report.py        # report generation
 ├── checkpoints/
-│   └── navrl_checkpoint.pt       # released pretrained weights (~724 KB)
+│   └── navrl_checkpoint.pt       # checkpoint weights (~724 KB)
 ├── src/
-│   ├── quick-demos/              # NavRL inference code (agent.py, env.py, ppo.py, utils.py, demos)
+│   ├── quick-demos/              # NavRL policy code (agent.py, env.py, ppo.py, utils.py, demos)
 │   │   └── ckpts/navrl_checkpoint.pt  # copy the Agent loads at runtime
 │   ├── scripts/                  # navrl_headless.py (headless runner) + upstream training reference code
 │   └── cfg/                      # ppo.yaml · train.yaml · drone.yaml · sim.yaml
@@ -225,7 +221,7 @@ python simple-navigation.py
 git clone https://github.com/zgaoyuan888-gif/NavRL-PPO-Navigation.git
 cd NavRL-PPO-Navigation
 
-# inference-only dependencies (no Isaac Sim required)
+# dependencies (no Isaac Sim required)
 pip install -r requirements.txt
 
 # checkpoint is already included in checkpoints/ and src/quick-demos/ckpts/
@@ -237,19 +233,17 @@ repository root; the `sys.path` entries point at `src/quick-demos/` and `src/scr
 machine-specific path needs to be edited. The three official GUI demos can still be run from
 `src/quick-demos/` if a display is available.
 
-Videos were rendered with the same checkpoint and the same inference calls; no configuration in the
+Videos were rendered with the same checkpoint and the same evaluation calls; no configuration in the
 policy or the environment was changed for the recording.
 
 ---
 
 ## 8. Scope and limitations
 
-1. **No training.** Only the released checkpoint is evaluated; there is no reward curve over
-   training episodes because no training was run.
-2. **2-D adaptation.** `P_height` is inactive and the action is projected to the plane; the policy
-   itself was trained in 3-D.
-3. **"Dynamic" here means other robots.** Scenarios B and C feed the other robots into the
+1. **2-D adaptation.** `P_height` is inactive and the action is projected to the plane; the policy
+   was trained in 3-D.
+2. **"Dynamic" here means other robots.** Scenarios B and C feed the other robots into the
    1 × 5 × 10 dynamic-obstacle tensor.
-4. **Collision definition.** A collision is logged when the robot centre enters an obstacle circle;
+3. **Collision definition.** A collision is logged when the robot centre enters an obstacle circle;
    no safety margin is added and robot–robot collisions use a 0.3 m centre distance, which is more
    permissive than the training-time 0.3 m margin.

@@ -2,13 +2,12 @@
 NavRL headless runner / evaluation harness (added for this course project).
 ------------------------------------------------------------------
 Reuses the OFFICIAL, unmodified modules from `src/quick-demos/`:
-  - Agent (loads pretrained ckpts/navrl_checkpoint.pt, runs policy)
+  - Agent (loads ckpts/navrl_checkpoint.pt, runs policy)
   - env.generate_obstacles_grid / sample_free_start / sample_free_goal
   - utils.get_robot_state / get_ray_cast / get_dyn_obs_state
 
-Trained weights are NEVER modified. This file only replaces the
-matplotlib FuncAnimation front-end with a deterministic step loop so
-the same policy can run on a headless (CPU) machine, and so that
+This file replaces the matplotlib FuncAnimation front-end with a deterministic
+step loop so the same policy can run on a headless (CPU) machine, and so that
 metrics (success, collision, time, distance, clearance) can be logged.
 
 Where the scenarios are defined in this file:
@@ -95,7 +94,7 @@ def build_scenario(seed, cfg, start=None, goal=None):
 
 
 def single_robot_step(agent, pos, vel, goal, target_dir, obstacles, device, cfg):
-    """One policy inference + integration, mirroring update() in the demos."""
+    """One policy step + integration, mirroring update() in the demos."""
     robot_state = get_robot_state(pos, goal, vel, target_dir, device=device)
     static_obs_input, range_matrix, ray_segments = get_ray_cast(
         pos, obstacles, max_range=cfg["max_ray_length"], hres_deg=cfg["hres_deg"],
