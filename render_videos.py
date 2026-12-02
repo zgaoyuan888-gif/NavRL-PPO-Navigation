@@ -13,7 +13,7 @@ Usage:
 
 Outputs (overwritten):
     videos/scenario_A_static_single.mp4 / .gif
-    videos/scenario_B_multi3.mp4 / .gif
+    videos/scenario_B_multi4.mp4 / .gif
     videos/scenario_C_multi5.mp4 / .gif
 """
 import os, sys, argparse
@@ -138,7 +138,7 @@ def _render_multi(agent, seed, num_robots, out_base, device, fps):
 
     plt.close(fig)
     _write_clips(out_base, frames, fps)
-    print(f"  scenario {'B' if num_robots == 3 else 'C'}: {len(frames)} frames "
+    print(f"  scenario {out_base.rsplit('scenario_', 1)[-1][0]}: {len(frames)} frames "
           f"-> {out_base}.mp4/.gif")
 
 
@@ -164,8 +164,8 @@ def main():
     _render_single(agent, seed=0,
                    out_base=os.path.join(VID_DIR, "scenario_A_static_single"),
                    device=dev, fps=args.fps)
-    _render_multi(agent, seed=0, num_robots=3,
-                  out_base=os.path.join(VID_DIR, "scenario_B_multi3"),
+    _render_multi(agent, seed=0, num_robots=4,
+                  out_base=os.path.join(VID_DIR, "scenario_B_multi4"),
                   device=dev, fps=args.fps)
     _render_multi(agent, seed=1000, num_robots=5,
                   out_base=os.path.join(VID_DIR, "scenario_C_multi5"),

@@ -3,13 +3,21 @@
 
 Scenarios (see src/scripts/navrl_headless.py for the exact code):
   A. Static obstacles only   -> run_single()        (1 robot, static circle field)
-  B. Dynamic obstacles       -> run_multi_robot()   (3 robots, peers = dynamic agents)
-  C. Mixed obstacles         -> run_multi_robot()   (5 robots, static field + peers)
+  B. Dynamic obstacles       -> run_multi_robot()   (4 robots on crossing paths)
+  C. Mixed obstacles         -> run_multi_robot()   (5 robots on crossing paths + static field)
 
 Outputs navrl_hw_results.json next to this script (30 episodes x 3 scenarios).
 All paths are repo-relative; no machine-specific absolute paths are used.
 """
-import os, sys, json
+import os, sys, json, argparse
+
+if sys.version_info[:2] not in ((3, 10), (3, 11)):
+    raise SystemExit(
+        "This repository requires Python 3.10 or 3.11. "
+        "torchrl==0.4.0 has no cp312 wheel on Windows/Linux; "
+        f"you are running {sys.version.split()[0]}."
+    )
+
 import numpy as np
 import torch
 
@@ -28,7 +36,13 @@ dev = "cuda" if torch.cuda.is_available() else "cpu"
 print(f"Device: {dev}")
 agent = Agent(device=torch.device(dev))
 
-N_EPISODES = 30
+_ap = argparse.ArgumentParser(description="NavRL course evaluation")
+_ap.add_argument("--episodes", type=int, default=30,
+                 help="episodes per scenario (default: 30)")
+_ap.add_argument("--out", default=None,
+                 help="output JSON (default: navrl_hw_results.json)")
+_args = _ap.parse_args()
+N_EPISODES = _args.episodes
 results = {}
 
 # ===== Scenario A: Static obstacles only =====
@@ -40,17 +54,17 @@ for seed in range(N_EPISODES):
     if (seed + 1) % 10 == 0:
         print(f"  episode {seed+1}/{N_EPISODES} done")
 
-# ===== Scenario B: Dynamic obstacles (multi-robot = dynamic agents) =====
-print("\n=== Scenario B: Dynamic obstacles (multi-robot) ===")
+# ===== Scenario B: Dynamic obstacles (crossing multi-robot) =====
+print("\n=== Scenario B: Dynamic obstacles (4 crossing robots) ===")
 dynamic_results = []
 for seed in range(N_EPISODES):
-    r = run_multi_robot(agent, seed=seed, num_robots=3, device=dev)
+    r = run_multi_robot(agent, seed=seed, num_robots=4, device=dev)
     dynamic_results.append(r)
     if (seed + 1) % 10 == 0:
         print(f"  episode {seed+1}/{N_EPISODES} done")
 
 # ===== Scenario C: Mixed (multi-robot with static obstacles) =====
-print("\n=== Scenario C: Mixed (multi-robot + static obstacles) ===")
+print("\n=== Scenario C: Mixed (5 crossing robots + static obstacles) ===")
 mixed_results = []
 for seed in range(N_EPISODES):
     r = run_multi_robot(agent, seed=seed + 1000, num_robots=5, device=dev)
@@ -94,6 +108,10 @@ def summarize_multi(eps):
         "collision_rate": round(100 * total_collision / total_robots, 1),
         "timeout_rate": round(100 * total_timeout / total_robots, 1),
         "avg_completion_time": round(np.mean([e["completion_time"] for e in eps]), 2),
+        "avg_min_inter_robot_distance": round(
+            np.mean([e["min_inter_robot_distance"] for e in eps]), 2),
+        "min_inter_robot_distance": round(
+            min(e["min_inter_robot_distance"] for e in eps), 2),
     }
 
 
@@ -110,7 +128,7 @@ def _strip(e, drop):
     return {k: v for k, v in e.items() if k not in drop}
 
 
-out = os.path.join(THIS_DIR, "navrl_hw_results.json")
+out = _args.out or os.path.join(THIS_DIR, "navrl_hw_results.json")
 with open(out, "w") as f:
     json.dump(
         {

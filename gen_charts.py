@@ -113,7 +113,7 @@ plt.close()
 # ============ Figure 4: Scenario Comparison Bar Chart ============
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
 
-scenarios = ['Static\n(1 robot)', 'Dynamic\n(3 robots)', 'Mixed\n(5 robots)']
+scenarios = ['Static\n(1 robot)', 'Dynamic\n(4 robots)', 'Mixed\n(5 robots)']
 _groups = [_S['static_only'], _S['dynamic_only'], _S['mixed']]
 success = [g['success_rate'] for g in _groups]
 collision = [g['collision_rate'] for g in _groups]

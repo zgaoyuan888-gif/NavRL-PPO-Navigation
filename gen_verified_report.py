@@ -186,10 +186,10 @@ add_table(
         ['A: Static obstacles only', '1',
          _pct(_st['success_rate']), _pct(_st['collision_rate']),
          _pct(_st['timeout_rate']), _time(_st['avg_completion_time'])],
-        ['B: Dynamic (multi-robot)', '3',
+        ['B: Dynamic (crossing robots)', '4',
          _pct(_dy['success_rate']), _pct(_dy['collision_rate']),
          _pct(_dy['timeout_rate']), _time(_dy['avg_completion_time'])],
-        ['C: Mixed (static + dynamic)', '5',
+        ['C: Mixed (crossing + static)', '5',
          _pct(_mx['success_rate']), _pct(_mx['collision_rate']),
          _pct(_mx['timeout_rate']), _time(_mx['avg_completion_time'])],
     ]
@@ -200,7 +200,11 @@ if all(x['success_rate'] == 100.0 for x in (_st, _dy, _mx)):
     bullet('The policy achieves 100% success across all three scenarios under this protocol.')
 if _st['avg_completion_time'] and _dy['avg_completion_time']:
     bullet(f'Multi-robot scenarios take longer ({_dy["avg_completion_time"]} s vs '
-           f'{_st["avg_completion_time"]} s) as robots yield and avoid each other.')
+           f'{_st["avg_completion_time"]} s) because the crossing paths force the '
+           f'robots to slow down and steer around each other.')
+bullet(f'Dynamic scenarios use crossing layouts: the closest inter-robot distance is '
+       f'{_dy["min_inter_robot_distance"]} m in scenario B and '
+       f'{_mx["min_inter_robot_distance"]} m in scenario C.')
 bullet('Near-miss events (passing within 0.3 m of an obstacle surface) may occur '
        'without a collision being logged under the point-robot criterion above.')
 

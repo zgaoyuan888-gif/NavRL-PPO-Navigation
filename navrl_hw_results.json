@@ -10,11 +10,13 @@
     },
     "dynamic_only": {
       "episodes": 30,
-      "total_robots": 90,
+      "total_robots": 120,
       "success_rate": 100.0,
       "collision_rate": 0.0,
       "timeout_rate": 0.0,
-      "avg_completion_time": 19.1
+      "avg_completion_time": 19.35,
+      "avg_min_inter_robot_distance": 0.82,
+      "min_inter_robot_distance": 0.53
     },
     "mixed": {
       "episodes": 30,
@@ -22,7 +24,9 @@
       "success_rate": 100.0,
       "collision_rate": 0.0,
       "timeout_rate": 0.0,
-      "avg_completion_time": 19.1
+      "avg_completion_time": 19.39,
+      "avg_min_inter_robot_distance": 1.12,
+      "min_inter_robot_distance": 0.41
     }
   },
   "static_episodes": [
@@ -630,10 +634,11 @@
   "dynamic_episodes": [
     {
       "seed": 0,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
+        true,
         true,
         true,
         true
@@ -641,27 +646,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.339,
-        0.565,
-        0.346
+        0.315,
+        0.305,
+        0.343,
+        0.396
       ],
+      "min_inter_robot_distance": 0.7,
       "path_lengths": [
-        36.056,
-        36.003,
-        35.963
+        36.752,
+        36.479,
+        36.362,
+        36.813
       ]
     },
     {
       "seed": 1,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 195,
+      "completion_time": 19.5,
       "success": [
+        true,
         true,
         true,
         true
@@ -669,27 +679,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.487,
-        0.473,
-        0.333
+        0.189,
+        0.218,
+        0.506,
+        0.508
       ],
+      "min_inter_robot_distance": 0.895,
       "path_lengths": [
-        36.082,
-        36.185,
-        35.931
+        37.367,
+        36.936,
+        36.234,
+        36.229
       ]
     },
     {
       "seed": 2,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
+        true,
         true,
         true,
         true
@@ -697,27 +712,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.374,
-        0.318,
-        0.418
+        0.307,
+        0.152,
+        0.257,
+        0.236
       ],
+      "min_inter_robot_distance": 0.624,
       "path_lengths": [
-        35.945,
-        36.054,
-        36.047
+        36.487,
+        36.36,
+        36.797,
+        36.994
       ]
     },
     {
       "seed": 3,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 193,
+      "completion_time": 19.3,
       "success": [
+        true,
         true,
         true,
         true
@@ -725,27 +745,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.301,
-        0.357,
-        0.355
+        0.409,
+        0.334,
+        0.328,
+        0.319
       ],
+      "min_inter_robot_distance": 0.851,
       "path_lengths": [
-        36.123,
-        36.036,
-        36.117
+        36.144,
+        36.627,
+        36.249,
+        36.329
       ]
     },
     {
       "seed": 4,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 195,
+      "completion_time": 19.5,
       "success": [
+        true,
         true,
         true,
         true
@@ -753,27 +778,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.339,
-        0.26,
-        0.234
+        0.175,
+        0.197,
+        0.552,
+        0.364
       ],
+      "min_inter_robot_distance": 1.129,
       "path_lengths": [
-        36.106,
-        36.146,
-        36.202
+        37.251,
+        36.853,
+        35.93,
+        36.119
       ]
     },
     {
       "seed": 5,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 193,
+      "completion_time": 19.3,
       "success": [
+        true,
         true,
         true,
         true
@@ -781,27 +811,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.435,
-        0.283,
-        0.617
+        0.479,
+        0.326,
+        0.406,
+        0.369
       ],
+      "min_inter_robot_distance": 0.645,
       "path_lengths": [
-        36.167,
-        36.217,
-        36.066
+        36.476,
+        36.525,
+        36.414,
+        36.018
       ]
     },
     {
       "seed": 6,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
+        true,
         true,
         true,
         true
@@ -809,27 +844,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.473,
-        0.382,
-        0.356
+        0.302,
+        0.336,
+        0.258,
+        0.284
       ],
+      "min_inter_robot_distance": 0.584,
       "path_lengths": [
-        36.166,
-        36.021,
-        36.201
+        36.619,
+        36.311,
+        36.71,
+        36.796
       ]
     },
     {
       "seed": 7,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
+        true,
         true,
         true,
         true
@@ -837,27 +877,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.377,
-        0.403,
-        0.315
+        0.35,
+        0.325,
+        0.338,
+        0.347
       ],
+      "min_inter_robot_distance": 0.995,
       "path_lengths": [
-        36.11,
-        36.188,
-        36.143
+        36.299,
+        36.185,
+        36.081,
+        36.464
       ]
     },
     {
       "seed": 8,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
+        true,
         true,
         true,
         true
@@ -865,27 +910,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.365,
-        0.461,
-        0.346
+        0.312,
+        0.305,
+        0.403,
+        0.279
       ],
+      "min_inter_robot_distance": 1.015,
       "path_lengths": [
-        36.183,
-        36.12,
-        36.14
+        36.315,
+        36.296,
+        36.349,
+        36.209
       ]
     },
     {
       "seed": 9,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 196,
+      "completion_time": 19.6,
       "success": [
+        true,
         true,
         true,
         true
@@ -893,27 +943,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.45,
-        0.537,
-        0.4
+        0.298,
+        0.18,
+        0.16,
+        0.155
       ],
+      "min_inter_robot_distance": 0.651,
       "path_lengths": [
-        36.161,
-        36.161,
-        35.952
+        37.229,
+        37.293,
+        36.823,
+        36.706
       ]
     },
     {
       "seed": 10,
-      "num_robots": 3,
+      "num_robots": 4,
       "steps": 191,
       "completion_time": 19.1,
       "success": [
+        true,
         true,
         true,
         true
@@ -921,27 +976,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.401,
-        0.349,
-        0.542
+        0.292,
+        0.296,
+        0.565,
+        0.387
       ],
+      "min_inter_robot_distance": 1.013,
       "path_lengths": [
-        36.0,
-        36.021,
-        36.069
+        36.099,
+        36.163,
+        36.194,
+        36.2
       ]
     },
     {
       "seed": 11,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
+        true,
         true,
         true,
         true
@@ -949,27 +1009,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.315,
-        0.465,
-        0.6
+        0.381,
+        0.309,
+        0.399,
+        0.371
       ],
+      "min_inter_robot_distance": 0.724,
       "path_lengths": [
-        36.253,
-        36.046,
-        36.136
+        36.303,
+        36.271,
+        36.295,
+        36.935
       ]
     },
     {
       "seed": 12,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 195,
+      "completion_time": 19.5,
       "success": [
+        true,
         true,
         true,
         true
@@ -977,27 +1042,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.335,
-        0.338,
-        0.332
+        0.226,
+        0.202,
+        0.384,
+        0.384
       ],
+      "min_inter_robot_distance": 0.54,
       "path_lengths": [
-        36.181,
-        36.154,
-        36.131
+        36.896,
+        36.603,
+        36.574,
+        36.641
       ]
     },
     {
       "seed": 13,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
+        true,
         true,
         true,
         true
@@ -1005,27 +1075,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.421,
-        0.32,
-        0.38
+        0.28,
+        0.392,
+        0.433,
+        0.407
       ],
+      "min_inter_robot_distance": 1.125,
       "path_lengths": [
-        36.128,
-        36.232,
-        36.199
+        36.088,
+        36.326,
+        36.231,
+        36.471
       ]
     },
     {
       "seed": 14,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 196,
+      "completion_time": 19.6,
       "success": [
+        true,
         true,
         true,
         true
@@ -1033,27 +1108,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.396,
-        0.3,
-        0.329
+        0.27,
+        0.198,
+        0.274,
+        0.179
       ],
+      "min_inter_robot_distance": 0.606,
       "path_lengths": [
-        36.106,
-        36.099,
-        36.041
+        36.072,
+        36.412,
+        36.984,
+        36.805
       ]
     },
     {
       "seed": 15,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 193,
+      "completion_time": 19.3,
       "success": [
+        true,
         true,
         true,
         true
@@ -1061,27 +1141,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.337,
-        0.325,
-        0.295
+        0.318,
+        0.335,
+        0.305,
+        0.353
       ],
+      "min_inter_robot_distance": 0.967,
       "path_lengths": [
-        36.196,
-        36.091,
-        35.963
+        36.345,
+        36.117,
+        36.179,
+        36.414
       ]
     },
     {
       "seed": 16,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
+        true,
         true,
         true,
         true
@@ -1089,27 +1174,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.389,
-        0.179,
-        0.22
+        0.372,
+        0.279,
+        0.526,
+        0.343
       ],
+      "min_inter_robot_distance": 0.849,
       "path_lengths": [
-        36.093,
-        36.446,
-        36.207
+        36.36,
+        36.443,
+        36.84,
+        36.742
       ]
     },
     {
       "seed": 17,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 195,
+      "completion_time": 19.5,
       "success": [
+        true,
         true,
         true,
         true
@@ -1117,27 +1207,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.308,
-        0.38,
-        0.399
+        0.4,
+        0.475,
+        0.315,
+        0.298
       ],
+      "min_inter_robot_distance": 0.545,
       "path_lengths": [
-        36.141,
-        36.107,
-        36.133
+        36.269,
+        36.283,
+        36.424,
+        37.113
       ]
     },
     {
       "seed": 18,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
+        true,
         true,
         true,
         true
@@ -1145,27 +1240,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.131,
         0.364,
-        0.432
+        0.324,
+        0.443,
+        0.465
       ],
+      "min_inter_robot_distance": 0.693,
       "path_lengths": [
-        36.381,
-        35.96,
-        36.042
+        36.353,
+        36.148,
+        36.655,
+        36.436
       ]
     },
     {
       "seed": 19,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
+        true,
         true,
         true,
         true
@@ -1173,27 +1273,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.305,
-        0.289,
-        0.396
+        0.329,
+        0.284,
+        0.205,
+        0.069
       ],
+      "min_inter_robot_distance": 0.9,
       "path_lengths": [
-        36.07,
-        36.13,
-        36.11
+        36.072,
+        36.372,
+        36.415,
+        36.751
       ]
     },
     {
       "seed": 20,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
+        true,
         true,
         true,
         true
@@ -1201,27 +1306,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.438,
-        0.267,
-        0.438
+        0.49,
+        0.396,
+        0.608,
+        0.432
       ],
+      "min_inter_robot_distance": 1.002,
       "path_lengths": [
-        36.089,
-        36.169,
-        36.11
+        36.258,
+        36.362,
+        36.107,
+        36.303
       ]
     },
     {
       "seed": 21,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 195,
+      "completion_time": 19.5,
       "success": [
+        true,
         true,
         true,
         true
@@ -1229,27 +1339,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.495,
-        0.384,
-        0.263
+        0.251,
+        0.527,
+        0.342,
+        0.386
       ],
+      "min_inter_robot_distance": 0.529,
       "path_lengths": [
-        36.072,
-        36.171,
-        36.222
+        36.628,
+        36.594,
+        36.802,
+        36.696
       ]
     },
     {
       "seed": 22,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
+        true,
         true,
         true,
         true
@@ -1257,27 +1372,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.396,
-        0.323,
-        0.337
+        0.311,
+        0.368,
+        0.188,
+        0.284
       ],
+      "min_inter_robot_distance": 0.777,
       "path_lengths": [
-        36.114,
-        36.124,
-        36.165
+        36.55,
+        36.542,
+        36.629,
+        36.852
       ]
     },
     {
       "seed": 23,
-      "num_robots": 3,
+      "num_robots": 4,
       "steps": 191,
       "completion_time": 19.1,
       "success": [
+        true,
         true,
         true,
         true
@@ -1285,27 +1405,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.335,
-        0.337,
-        0.312
+        0.298,
+        0.286,
+        0.344,
+        0.355
       ],
+      "min_inter_robot_distance": 0.799,
       "path_lengths": [
-        36.225,
-        35.992,
-        36.187
+        35.977,
+        36.238,
+        36.051,
+        36.275
       ]
     },
     {
       "seed": 24,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
+        true,
         true,
         true,
         true
@@ -1313,27 +1438,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.408,
-        0.498,
-        0.352
+        0.368,
+        0.33,
+        0.333,
+        0.339
       ],
+      "min_inter_robot_distance": 0.998,
       "path_lengths": [
-        36.065,
-        36.016,
-        36.056
+        36.427,
+        36.096,
+        36.157,
+        36.1
       ]
     },
     {
       "seed": 25,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
+        true,
         true,
         true,
         true
@@ -1341,27 +1471,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.483,
-        0.378,
-        0.494
+        0.225,
+        0.425,
+        0.387,
+        0.347
       ],
+      "min_inter_robot_distance": 1.061,
       "path_lengths": [
+        36.161,
+        36.095,
         36.012,
-        36.087,
-        36.02
+        36.36
       ]
     },
     {
       "seed": 26,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 193,
+      "completion_time": 19.3,
       "success": [
+        true,
         true,
         true,
         true
@@ -1369,27 +1504,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.352,
-        0.388,
-        0.552
+        0.319,
+        0.337,
+        0.241,
+        0.299
       ],
+      "min_inter_robot_distance": 0.788,
       "path_lengths": [
-        36.122,
-        36.11,
-        36.038
+        36.442,
+        36.514,
+        36.393,
+        36.27
       ]
     },
     {
       "seed": 27,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
+        true,
         true,
         true,
         true
@@ -1397,27 +1537,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.26,
-        0.271,
-        0.31
+        0.278,
+        0.32,
+        0.234,
+        0.391
       ],
+      "min_inter_robot_distance": 0.703,
       "path_lengths": [
-        36.184,
-        36.1,
-        36.163
+        36.684,
+        36.164,
+        36.202,
+        36.401
       ]
     },
     {
       "seed": 28,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
+        true,
         true,
         true,
         true
@@ -1425,27 +1570,32 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.416,
-        0.331,
-        0.341
+        0.483,
+        0.291,
+        0.326,
+        0.307
       ],
+      "min_inter_robot_distance": 1.127,
       "path_lengths": [
-        36.181,
-        35.932,
-        36.155
+        36.033,
+        36.341,
+        36.087,
+        36.128
       ]
     },
     {
       "seed": 29,
-      "num_robots": 3,
-      "steps": 191,
-      "completion_time": 19.1,
+      "num_robots": 4,
+      "steps": 195,
+      "completion_time": 19.5,
       "success": [
+        true,
         true,
         true,
         true
@@ -1453,19 +1603,23 @@
       "collision": [
         false,
         false,
+        false,
         false
       ],
-      "num_success": 3,
+      "num_success": 4,
       "num_collision": 0,
       "min_clearance": [
-        0.236,
-        0.302,
-        0.251
+        0.313,
+        0.384,
+        0.26,
+        0.216
       ],
+      "min_inter_robot_distance": 0.703,
       "path_lengths": [
-        36.301,
-        36.109,
-        36.048
+        36.703,
+        36.648,
+        37.117,
+        37.136
       ]
     }
   ],
@@ -1492,25 +1646,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.318,
-        0.323,
-        0.475,
-        0.395,
-        0.471
+        0.244,
+        0.312,
+        0.241,
+        0.249,
+        0.475
       ],
+      "min_inter_robot_distance": 1.771,
       "path_lengths": [
-        35.962,
-        36.017,
-        36.071,
-        35.984,
-        36.207
+        36.464,
+        36.396,
+        36.295,
+        36.263,
+        36.075
       ]
     },
     {
       "seed": 1001,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
         true,
         true,
@@ -1528,25 +1683,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.319,
-        0.508,
-        0.251,
-        0.404,
-        0.39
+        0.135,
+        0.237,
+        0.263,
+        0.174,
+        0.251
       ],
+      "min_inter_robot_distance": 2.551,
       "path_lengths": [
-        36.191,
-        35.988,
-        36.041,
-        36.005,
-        36.115
+        36.971,
+        36.343,
+        36.134,
+        36.535,
+        36.041
       ]
     },
     {
       "seed": 1002,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 195,
+      "completion_time": 19.5,
       "success": [
         true,
         true,
@@ -1564,18 +1720,19 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.351,
-        0.342,
-        0.297,
-        0.359,
-        0.359
+        0.601,
+        0.135,
+        0.343,
+        0.383,
+        0.333
       ],
+      "min_inter_robot_distance": 0.844,
       "path_lengths": [
-        36.096,
-        35.968,
-        36.031,
-        36.174,
-        36.013
+        36.675,
+        36.779,
+        35.993,
+        36.515,
+        36.008
       ]
     },
     {
@@ -1600,25 +1757,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.32,
-        0.431,
-        0.314,
-        0.301,
-        0.293
+        0.478,
+        0.305,
+        0.297,
+        0.206,
+        0.315
       ],
+      "min_inter_robot_distance": 0.834,
       "path_lengths": [
-        36.122,
-        36.151,
-        36.073,
-        36.068,
-        36.145
+        36.368,
+        36.298,
+        36.314,
+        36.489,
+        36.087
       ]
     },
     {
       "seed": 1004,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 200,
+      "completion_time": 20.0,
       "success": [
         true,
         true,
@@ -1636,18 +1794,19 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.324,
-        0.215,
-        0.349,
-        0.558,
-        0.348
+        0.446,
+        0.167,
+        0.383,
+        0.414,
+        0.331
       ],
+      "min_inter_robot_distance": 0.717,
       "path_lengths": [
-        36.055,
-        36.178,
-        36.091,
-        36.028,
-        36.189
+        36.727,
+        37.327,
+        36.044,
+        36.212,
+        36.09
       ]
     },
     {
@@ -1672,25 +1831,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.322,
-        0.308,
-        0.328,
-        0.283,
-        0.291
+        0.184,
+        0.261,
+        0.263,
+        0.22,
+        0.328
       ],
+      "min_inter_robot_distance": 2.301,
       "path_lengths": [
-        36.034,
-        36.091,
-        36.178,
-        36.234,
-        36.153
+        36.464,
+        36.302,
+        36.282,
+        36.488,
+        36.178
       ]
     },
     {
       "seed": 1006,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 193,
+      "completion_time": 19.3,
       "success": [
         true,
         true,
@@ -1708,25 +1868,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.37,
-        0.368,
-        0.43,
-        0.348,
-        0.475
+        0.2,
+        0.258,
+        0.248,
+        0.24,
+        0.405
       ],
+      "min_inter_robot_distance": 1.176,
       "path_lengths": [
-        36.229,
-        36.109,
-        36.226,
-        36.156,
-        36.133
+        36.578,
+        36.265,
+        36.928,
+        36.717,
+        36.242
       ]
     },
     {
       "seed": 1007,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 195,
+      "completion_time": 19.5,
       "success": [
         true,
         true,
@@ -1744,25 +1905,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.402,
-        0.45,
-        0.329,
-        0.485,
-        0.287
+        0.191,
+        0.216,
+        0.249,
+        0.247,
+        0.329
       ],
+      "min_inter_robot_distance": 1.439,
       "path_lengths": [
-        35.915,
-        36.14,
-        36.174,
-        36.064,
-        36.28
+        37.103,
+        37.086,
+        36.259,
+        36.432,
+        36.174
       ]
     },
     {
       "seed": 1008,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
         true,
         true,
@@ -1780,25 +1942,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.343,
-        0.357,
-        0.486,
-        0.372,
-        0.494
+        0.414,
+        0.28,
+        0.367,
+        0.333,
+        0.486
       ],
+      "min_inter_robot_distance": 1.072,
       "path_lengths": [
-        36.274,
-        36.101,
-        36.097,
-        36.147,
-        36.124
+        36.356,
+        36.245,
+        36.172,
+        36.332,
+        36.097
       ]
     },
     {
       "seed": 1009,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 196,
+      "completion_time": 19.6,
       "success": [
         true,
         true,
@@ -1816,25 +1979,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.406,
-        0.331,
-        0.404,
-        0.417,
-        0.344
+        0.238,
+        0.261,
+        0.237,
+        0.191,
+        0.265
       ],
+      "min_inter_robot_distance": 0.701,
       "path_lengths": [
-        36.056,
-        36.108,
-        36.164,
-        36.143,
-        36.06
+        37.191,
+        37.066,
+        36.54,
+        36.911,
+        36.02
       ]
     },
     {
       "seed": 1010,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 193,
+      "completion_time": 19.3,
       "success": [
         true,
         true,
@@ -1852,25 +2016,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.402,
-        0.294,
-        0.444,
-        0.521,
-        0.272
+        0.244,
+        0.262,
+        0.155,
+        0.204,
+        0.423
       ],
+      "min_inter_robot_distance": 1.088,
       "path_lengths": [
-        36.118,
-        36.206,
-        35.986,
-        36.082,
-        35.989
+        36.557,
+        36.391,
+        36.524,
+        37.049,
+        36.014
       ]
     },
     {
       "seed": 1011,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 209,
+      "completion_time": 20.9,
       "success": [
         true,
         true,
@@ -1888,25 +2053,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.23,
-        0.357,
-        0.295,
-        0.299,
-        0.267
+        0.305,
+        0.378,
+        0.29,
+        0.136,
+        0.283
       ],
+      "min_inter_robot_distance": 0.862,
       "path_lengths": [
-        36.28,
-        36.101,
-        36.109,
-        36.117,
-        36.118
+        36.535,
+        36.685,
+        36.176,
+        40.273,
+        36.115
       ]
     },
     {
       "seed": 1012,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
         true,
         true,
@@ -1924,25 +2090,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.594,
-        0.298,
-        0.341,
-        0.446,
-        0.439
+        0.286,
+        0.2,
+        0.354,
+        0.38,
+        0.365
       ],
+      "min_inter_robot_distance": 0.596,
       "path_lengths": [
-        36.067,
-        36.138,
-        36.091,
-        36.042,
-        36.118
+        36.725,
+        36.837,
+        36.631,
+        36.677,
+        36.131
       ]
     },
     {
       "seed": 1013,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
         true,
         true,
@@ -1960,18 +2127,19 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.33,
-        0.414,
-        0.358,
-        0.415,
-        0.337
+        0.176,
+        0.261,
+        0.136,
+        0.198,
+        0.348
       ],
+      "min_inter_robot_distance": 0.58,
       "path_lengths": [
-        36.16,
-        35.988,
-        36.168,
-        36.069,
-        36.202
+        37.499,
+        36.85,
+        36.562,
+        36.316,
+        36.027
       ]
     },
     {
@@ -1996,18 +2164,19 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.369,
-        0.371,
-        0.482,
-        0.297,
-        0.319
+        0.256,
+        0.257,
+        0.243,
+        0.17,
+        0.482
       ],
+      "min_inter_robot_distance": 2.325,
       "path_lengths": [
-        36.115,
-        36.205,
-        36.063,
-        36.105,
-        36.067
+        36.48,
+        36.256,
+        36.091,
+        36.523,
+        36.063
       ]
     },
     {
@@ -2032,25 +2201,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.348,
-        0.754,
-        0.424,
-        0.362,
-        0.348
+        0.25,
+        0.272,
+        0.28,
+        0.33,
+        0.424
       ],
+      "min_inter_robot_distance": 0.967,
       "path_lengths": [
-        36.012,
-        35.965,
-        35.928,
-        36.135,
-        36.08
+        36.374,
+        36.34,
+        36.391,
+        36.451,
+        35.928
       ]
     },
     {
       "seed": 1016,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
         true,
         true,
@@ -2068,25 +2238,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.423,
-        0.386,
-        0.424,
-        0.29,
-        0.356
+        0.371,
+        0.342,
+        0.266,
+        0.414,
+        0.431
       ],
+      "min_inter_robot_distance": 0.718,
       "path_lengths": [
-        36.034,
-        36.112,
-        35.976,
-        36.005,
-        36.247
+        36.214,
+        36.283,
+        36.795,
+        36.83,
+        35.992
       ]
     },
     {
       "seed": 1017,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 192,
+      "completion_time": 19.2,
       "success": [
         true,
         true,
@@ -2104,25 +2275,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.452,
-        0.324,
-        0.396,
-        0.442,
-        0.386
+        0.437,
+        0.346,
+        0.195,
+        0.191,
+        0.395
       ],
+      "min_inter_robot_distance": 1.022,
       "path_lengths": [
-        35.968,
-        36.151,
-        36.127,
-        36.059,
-        36.136
+        36.205,
+        36.324,
+        36.141,
+        36.612,
+        36.144
       ]
     },
     {
       "seed": 1018,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 193,
+      "completion_time": 19.3,
       "success": [
         true,
         true,
@@ -2140,25 +2312,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.52,
-        0.394,
+        0.412,
+        0.337,
         0.42,
-        0.376,
-        0.355
+        0.568,
+        0.42
       ],
+      "min_inter_robot_distance": 0.761,
       "path_lengths": [
-        36.181,
-        36.089,
-        36.091,
-        36.063,
-        36.086
+        36.414,
+        36.65,
+        36.275,
+        36.607,
+        35.935
       ]
     },
     {
       "seed": 1019,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
         true,
         true,
@@ -2176,25 +2349,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.44,
-        0.345,
-        0.367,
-        0.294,
-        0.317
+        0.23,
+        0.284,
+        0.368,
+        0.394,
+        0.367
       ],
+      "min_inter_robot_distance": 0.911,
       "path_lengths": [
-        36.073,
-        36.104,
-        36.005,
-        36.203,
-        36.142
+        36.859,
+        36.848,
+        36.563,
+        36.633,
+        36.009
       ]
     },
     {
       "seed": 1020,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 193,
+      "completion_time": 19.3,
       "success": [
         true,
         true,
@@ -2212,25 +2386,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.394,
-        0.329,
-        0.547,
-        0.406,
-        0.45
+        0.327,
+        0.25,
+        0.309,
+        0.319,
+        0.547
       ],
+      "min_inter_robot_distance": 1.017,
       "path_lengths": [
-        36.057,
-        36.172,
-        36.099,
-        36.131,
-        36.082
+        36.392,
+        36.794,
+        36.266,
+        36.971,
+        35.977
       ]
     },
     {
       "seed": 1021,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 197,
+      "completion_time": 19.7,
       "success": [
         true,
         true,
@@ -2248,25 +2423,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.43,
-        0.336,
-        0.319,
-        0.355,
-        0.269
+        0.369,
+        0.235,
+        0.363,
+        0.484,
+        0.227
       ],
+      "min_inter_robot_distance": 0.407,
       "path_lengths": [
-        36.027,
-        36.281,
-        36.121,
-        36.19,
-        36.178
+        36.907,
+        36.607,
+        36.691,
+        36.642,
+        35.974
       ]
     },
     {
       "seed": 1022,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 196,
+      "completion_time": 19.6,
       "success": [
         true,
         true,
@@ -2284,25 +2460,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.385,
-        0.421,
-        0.187,
-        0.174,
-        0.345
+        0.264,
+        0.168,
+        0.278,
+        0.564,
+        0.187
       ],
+      "min_inter_robot_distance": 0.712,
       "path_lengths": [
-        36.158,
-        36.138,
-        36.604,
-        36.496,
-        36.182
+        37.198,
+        37.089,
+        35.992,
+        36.081,
+        36.513
       ]
     },
     {
       "seed": 1023,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
         true,
         true,
@@ -2320,18 +2497,19 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.493,
-        0.361,
-        0.373,
-        0.333,
-        0.354
+        0.372,
+        0.271,
+        0.359,
+        0.525,
+        0.385
       ],
+      "min_inter_robot_distance": 0.692,
       "path_lengths": [
-        35.919,
-        36.094,
-        36.083,
-        36.083,
-        36.173
+        36.563,
+        36.949,
+        35.992,
+        36.247,
+        36.1
       ]
     },
     {
@@ -2356,25 +2534,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.406,
-        0.355,
-        0.389,
-        0.411,
-        0.31
+        0.187,
+        0.233,
+        0.219,
+        0.232,
+        0.372
       ],
+      "min_inter_robot_distance": 1.298,
       "path_lengths": [
-        36.088,
-        36.259,
-        36.131,
-        35.972,
-        35.998
+        36.511,
+        36.06,
+        36.375,
+        36.579,
+        36.143
       ]
     },
     {
       "seed": 1025,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
         true,
         true,
@@ -2392,25 +2571,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.508,
-        0.374,
-        0.373,
-        0.385,
-        0.312
+        0.184,
+        0.263,
+        0.222,
+        0.287,
+        0.373
       ],
+      "min_inter_robot_distance": 0.821,
       "path_lengths": [
-        36.096,
-        36.205,
-        36.169,
-        36.142,
-        36.122
+        36.804,
+        36.282,
+        36.907,
+        37.163,
+        36.169
       ]
     },
     {
       "seed": 1026,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 193,
+      "completion_time": 19.3,
       "success": [
         true,
         true,
@@ -2428,25 +2608,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.424,
-        0.268,
-        0.313,
-        0.441,
-        0.391
+        0.483,
+        0.17,
+        0.228,
+        0.263,
+        0.316
       ],
+      "min_inter_robot_distance": 0.87,
       "path_lengths": [
-        36.061,
-        36.165,
-        36.185,
-        36.157,
-        36.091
+        36.17,
+        36.285,
+        36.438,
+        36.801,
+        36.151
       ]
     },
     {
       "seed": 1027,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
         true,
         true,
@@ -2464,18 +2645,19 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.365,
-        0.479,
-        0.314,
-        0.484,
-        0.341
+        0.461,
+        0.201,
+        0.262,
+        0.233,
+        0.301
       ],
+      "min_inter_robot_distance": 0.689,
       "path_lengths": [
-        36.1,
-        36.129,
-        36.192,
-        36.05,
-        36.072
+        36.655,
+        36.715,
+        36.511,
+        36.564,
+        36.202
       ]
     },
     {
@@ -2500,25 +2682,26 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.384,
-        0.459,
-        0.18,
-        0.346,
-        0.237
+        0.309,
+        0.356,
+        0.36,
+        0.221,
+        0.18
       ],
+      "min_inter_robot_distance": 2.853,
       "path_lengths": [
-        36.054,
-        36.017,
-        36.238,
-        36.207,
-        36.148
+        36.396,
+        36.326,
+        36.206,
+        36.465,
+        36.236
       ]
     },
     {
       "seed": 1029,
       "num_robots": 5,
-      "steps": 191,
-      "completion_time": 19.1,
+      "steps": 194,
+      "completion_time": 19.4,
       "success": [
         true,
         true,
@@ -2536,18 +2719,19 @@
       "num_success": 5,
       "num_collision": 0,
       "min_clearance": [
-        0.439,
-        0.385,
-        0.447,
-        0.36,
-        0.362
+        0.54,
+        0.247,
+        0.227,
+        0.219,
+        0.447
       ],
+      "min_inter_robot_distance": 0.88,
       "path_lengths": [
-        36.182,
-        36.115,
-        36.029,
-        36.104,
-        36.095
+        36.788,
+        36.522,
+        36.518,
+        36.778,
+        36.026
       ]
     }
   ]

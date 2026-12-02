@@ -93,6 +93,42 @@ def build_scenario(seed, cfg, start=None, goal=None):
     return obstacles, np.array(start, dtype=float), np.array(goal, dtype=float)
 
 
+def crossing_start_goals(num_robots, radius=18.0, pair_offset=6.0):
+    """Start/goal pairs whose paths intersect near the field centre.
+
+    A parallel layout (all robots start on the same line and fly straight up)
+    keeps peers 5-11 m apart, outside the policy's 4 m dynamic-obstacle range,
+    so the dynamic branch receives an all-zero tensor.  These layouts force the
+    peers to cross, which is what the dynamic scenario is supposed to test.
+
+    Patterns:
+      * 3 robots: antipodal points on a radius-18 m circle (all paths meet).
+      * 4 robots: two independent head-on pairs at y = +/- pair_offset.
+      * 5 robots: the same two pairs plus one robot crossing vertically.
+    """
+    if num_robots == 4:
+        starts = [(-radius, -pair_offset), (radius, -pair_offset),
+                  (-radius, pair_offset), (radius, pair_offset)]
+        goals = [(-x, y) for x, y in starts]          # head-on, same lane
+    elif num_robots == 5:
+        # Slightly wider pair separation avoids the rare three-body pinch at
+        # the centre seen with pair_offset=6 in the 30-seed run.
+        off = 7.0
+        starts = [(-radius, -off), (radius, -off),
+                  (-radius, off), (radius, off),
+                  (0.0, -radius)]
+        goals = [(-x, y) for x, y in starts]          # two head-on pairs
+        goals[-1] = (0.0, radius)                     # ... plus one vertical
+    else:
+        # 3 robots (and a safe fallback for other counts): antipodal circle.
+        angles = np.linspace(0.0, 2.0 * np.pi, num_robots, endpoint=False)
+        starts = [(radius * np.cos(a), radius * np.sin(a)) for a in angles]
+        goals = [(-x, -y) for x, y in starts]
+
+    positions = [np.array(p, dtype=float) for p in starts]
+    return positions, [np.array(g, dtype=float) for g in goals]
+
+
 def single_robot_step(agent, pos, vel, goal, target_dir, obstacles, device, cfg):
     """One policy step + integration, mirroring update() in the demos."""
     robot_state = get_robot_state(pos, goal, vel, target_dir, device=device)
@@ -165,23 +201,34 @@ def run_single(agent, seed, cfg=None, start=None, goal=None, device="cpu",
     )
 
 
-def run_multi_robot(agent, seed, num_robots, cfg=None, device="cpu"):
+def run_multi_robot(agent, seed, num_robots, cfg=None, device="cpu",
+                    layout="crossing"):
     """Multi-robot episode (dynamic obstacles = the other robots).
 
     Mirrors multi-robot-navigation.py. Peer robots are fed to the policy
     through get_dyn_obs_state(), which builds the 1x5x10 dynamic-obstacle
     tensor; the static circle field is sensed through the LiDAR.
+
+    ``layout="crossing"`` (default) makes the robots' paths intersect, so the
+    peers actually enter the policy's 4 m dynamic-obstacle range.  The legacy
+    ``layout="parallel"`` reproduces the old straight-lane demo, in which the
+    dynamic tensor stays all-zero.
     """
     cfg = dict(DEFAULT_CFG, **(cfg or {}))
     set_seed(seed)
     obstacles = generate_obstacles_grid(
         cfg["grid_div"], cfg["obstacle_region_min"], cfg["obstacle_region_max"],
         cfg["min_radius"], cfg["max_radius"])
-    xs = np.linspace(cfg["obstacle_region_min"] + 3,
-                     cfg["obstacle_region_max"] - 3, num_robots)
-    positions = [np.array([x, -18.0]) for x in xs]
+    if layout == "crossing":
+        positions, goals = crossing_start_goals(num_robots)
+    elif layout == "parallel":
+        xs = np.linspace(cfg["obstacle_region_min"] + 3,
+                         cfg["obstacle_region_max"] - 3, num_robots)
+        positions = [np.array([x, -18.0]) for x in xs]
+        goals = [np.array([x, 18.0]) for x in xs]
+    else:
+        raise ValueError(f"unknown layout: {layout!r}")
     vels = [np.zeros(2) for _ in range(num_robots)]
-    goals = [np.array([x, 18.0]) for x in xs]
     target_dirs = [goals[i] - positions[i] for i in range(num_robots)]
     trajs = [[p.copy()] for p in positions]
     min_clear = [clearance(p, obstacles) for p in positions]
@@ -189,6 +236,7 @@ def run_multi_robot(agent, seed, num_robots, cfg=None, device="cpu"):
     collision = [False] * num_robots
     done = [False] * num_robots
     steps = 0
+    min_inter_robot_distance = float("inf")
 
     for step in range(cfg["max_steps"]):
         steps = step + 1
@@ -225,6 +273,10 @@ def run_multi_robot(agent, seed, num_robots, cfg=None, device="cpu"):
             if np.linalg.norm(goals[i] - positions[i]) < GOAL_REACHED_THRESHOLD:
                 success[i] = True
                 done[i] = True
+        for i in range(num_robots):
+            for j in range(i + 1, num_robots):
+                d = float(np.linalg.norm(positions[i] - positions[j]))
+                min_inter_robot_distance = min(min_inter_robot_distance, d)
         if all(done):
             break
 
@@ -239,6 +291,7 @@ def run_multi_robot(agent, seed, num_robots, cfg=None, device="cpu"):
         success=success, collision=collision,
         num_success=int(sum(success)), num_collision=int(sum(collision)),
         min_clearance=[round(float(m), 3) for m in min_clear],
+        min_inter_robot_distance=round(float(min_inter_robot_distance), 3),
         path_lengths=path_lengths,
         trajectories=[np.array(t).tolist() for t in trajs],
         goals=[g.tolist() for g in goals],

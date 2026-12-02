@@ -1,7 +1,8 @@
-# Dependencies for this course project (Python 3.10, CPU or CUDA).
-# Verified stack: torch 2.3.1 · torchrl 0.4.0 · tensordict 0.4.0 · numpy 1.26.4.
+# Dependencies for this course project (Python 3.10 or 3.11, CPU or CUDA).
+# Verified stack: torch 2.4.1 · torchrl 0.4.0 · tensordict 0.4.0 · numpy 1.26.4.
+# NOTE: torchrl 0.4.0 has no cp312 wheel on Windows/Linux; Python 3.12 will fail.
 # Upstream reference: https://github.com/Zhefan-Xu/NavRL
-torch>=2.3.1,<2.5
+torch==2.4.1
 torchrl==0.4.0
 tensordict==0.4.0
 einops>=0.7
