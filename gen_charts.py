@@ -7,8 +7,8 @@ import matplotlib.patches as mpatches
 import numpy as np
 import os
 
-OUT = '/home/user/Doubao/chats/10006173868345602'
-CHART_DIR = os.path.join(OUT, 'navrl_charts')
+OUT = os.path.dirname(os.path.abspath(__file__))
+CHART_DIR = os.path.join(OUT, 'figures')
 os.makedirs(CHART_DIR, exist_ok=True)
 
 plt.rcParams.update({

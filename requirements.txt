@@ -1,0 +1,12 @@
+# Inference-only dependencies for this course project.
+# The upstream NavRL deployment conda environment (isaac-training/setup_deployment.sh)
+# provides the same stack. Reference: https://github.com/Zhefan-Xu/NavRL
+torch==2.0.1
+torchrl==0.4.0
+tensordict==0.4.0
+einops>=0.7
+numpy>=1.23
+matplotlib>=3.7
+# Optional: only needed to re-render the demo videos
+imageio>=2.31
+imageio-ffmpeg>=0.4.9

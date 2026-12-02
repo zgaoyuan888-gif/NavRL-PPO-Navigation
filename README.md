@@ -5,6 +5,10 @@ Dynamic Environments*, IEEE RA-L 2025). The checkpoint is used for **inference o
 retraining**, so every number below is a property of the released model under the protocol
 described here.
 
+> **Where the code was changed:** see [**CHANGES.md**](CHANGES.md) — it lists which files are
+> reused unmodified from upstream NavRL, which files were added for this assignment, and where
+> the static obstacles and dynamic obstacles are located in the code.
+
 | Scenario | Robots | Obstacle field | Episodes | Success | Collision |
 |---|---|---|---|---|---|
 | **A** static | 1 | grid field of static circles, r = 0.3–0.5 m | 30 (seeds 0–29) | 100 % | 0 % |
@@ -145,16 +149,19 @@ not be quoted as a policy ranking.
 ```
 NavRL-PPO-Navigation/
 ├── README.md                     # this file
+├── CHANGES.md                    # upstream-vs-repo file list; static/dynamic obstacle locations
 ├── NavRL_Homework_Report_Verified.docx   # written report (same numbers as §5)
-├── run_hw_eval.py                # 30 episodes × 3 scenarios evaluation
+├── requirements.txt               # inference-only dependencies
+├── run_hw_eval.py                # 30 episodes × 3 scenarios evaluation runner
 ├── navrl_hw_results.json         # raw evaluation output
 ├── gen_charts.py                 # figure generation
 ├── gen_verified_report.py        # report generation
 ├── checkpoints/
 │   └── navrl_checkpoint.pt       # released pretrained weights (~724 KB)
 ├── src/
-│   ├── quick-demos/              # NavRL inference code (agent.py, env.py, ppo.py, utils.py)
-│   ├── scripts/                  # training code (env.py with reward function, train.py)
+│   ├── quick-demos/              # NavRL inference code (agent.py, env.py, ppo.py, utils.py, demos)
+│   │   └── ckpts/navrl_checkpoint.pt  # copy the Agent loads at runtime
+│   ├── scripts/                  # navrl_headless.py (headless runner) + upstream training reference code
 │   └── cfg/                      # ppo.yaml · train.yaml · drone.yaml · sim.yaml
 ├── figures/                      # network, pipeline, reward, results, trajectories
 └── videos/
@@ -169,12 +176,13 @@ NavRL-PPO-Navigation/
 
 ### 7.1 Where the environment comes from
 
-The project does not ship the NavRL code base; it uses the released one.
+This repository bundles a copy of the upstream deployment `quick-demos/`; the full
+upstream Isaac Sim training base is not shipped here.
 
 - Upstream repository: **https://github.com/Zhefan-Xu/NavRL**
 - Paper: Xu et al., *NavRL: Learning Safe Flight in Dynamic Environments*, IEEE RA-L 2025
-- The deployment environment needs **no Isaac Sim** — only the conda environment plus
-  `quick-demos`.
+- The evaluation environment needs **no Isaac Sim** — only the Python dependencies in
+  `requirements.txt` plus the bundled `quick-demos/`.
 
 ```bash
 # 1) clone upstream
@@ -196,16 +204,18 @@ python simple-navigation.py
 ```bash
 git clone https://github.com/zgaoyuan888-gif/NavRL-PPO-Navigation.git
 cd NavRL-PPO-Navigation
-conda activate NavRL
-pip install torch==2.0.1 torchrl==0.4.0 tensordict==0.4.0 numpy matplotlib imageio imageio-ffmpeg
+
+# inference-only dependencies (no Isaac Sim required)
+pip install -r requirements.txt
 
 # checkpoint is already included in checkpoints/ and src/quick-demos/ckpts/
 python run_hw_eval.py        # 30 episodes × 3 scenarios → navrl_hw_results.json
 ```
 
-`run_hw_eval.py` expects the lightweight runner and the `quick-demos` folder to be importable; if
-`navrl_headless` or the checkpoint path differ on your machine, adjust the two `sys.path` lines at
-the top of the script.
+`run_hw_eval.py` and `src/scripts/navrl_headless.py` resolve all paths relative to the
+repository root; the `sys.path` entries point at `src/quick-demos/` and `src/scripts/`, so no
+machine-specific path needs to be edited. The three official GUI demos can still be run from
+`src/quick-demos/` if a display is available.
 
 Videos were rendered with the same checkpoint and the same inference calls; no configuration in the
 policy or the environment was changed for the recording.

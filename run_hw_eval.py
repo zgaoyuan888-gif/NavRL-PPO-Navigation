@@ -1,15 +1,28 @@
 #!/usr/bin/env python3
-"""Run 3-scenario evaluation for NavRL homework."""
-import os, sys, json, time
+"""Run the 3-scenario evaluation for the NavRL course project.
+
+Scenarios (see src/scripts/navrl_headless.py for the exact code):
+  A. Static obstacles only   -> run_single()        (1 robot, static circle field)
+  B. Dynamic obstacles       -> run_multi_robot()   (3 robots, peers = dynamic agents)
+  C. Mixed obstacles         -> run_multi_robot()   (5 robots, static field + peers)
+
+Outputs navrl_hw_results.json next to this script (30 episodes x 3 scenarios).
+All paths are repo-relative; no machine-specific absolute paths are used.
+"""
+import os, sys, json
 import numpy as np
 import torch
 
-DEMO_DIR = "/home/user/Doubao/chats/38449775603404546/NavRL/quick-demos"
-sys.path.insert(0, DEMO_DIR)
-sys.path.insert(0, "/home/user/Doubao/chats/38449775603404546/navrl_assignment/scripts")
+# --- Repo-relative import paths ---
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS_DIR = os.path.join(THIS_DIR, "src", "scripts")
+DEMO_DIR = os.path.join(THIS_DIR, "src", "quick-demos")
+for _p in (SCRIPTS_DIR, DEMO_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
-from navrl_headless import run_single, run_multi_robot, set_seed, DEFAULT_CFG
-from agent import Agent
+from navrl_headless import run_single, run_multi_robot, set_seed  # noqa: E402
+from agent import Agent                                            # noqa: E402
 
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 print(f"Device: {dev}")
@@ -24,7 +37,7 @@ static_results = []
 for seed in range(N_EPISODES):
     r = run_single(agent, seed=seed, device=dev)
     static_results.append(r)
-    if (seed+1) % 10 == 0:
+    if (seed + 1) % 10 == 0:
         print(f"  episode {seed+1}/{N_EPISODES} done")
 
 # ===== Scenario B: Dynamic obstacles (multi-robot = dynamic agents) =====
@@ -33,16 +46,16 @@ dynamic_results = []
 for seed in range(N_EPISODES):
     r = run_multi_robot(agent, seed=seed, num_robots=3, device=dev)
     dynamic_results.append(r)
-    if (seed+1) % 10 == 0:
+    if (seed + 1) % 10 == 0:
         print(f"  episode {seed+1}/{N_EPISODES} done")
 
 # ===== Scenario C: Mixed (multi-robot with static obstacles) =====
 print("\n=== Scenario C: Mixed (multi-robot + static obstacles) ===")
 mixed_results = []
 for seed in range(N_EPISODES):
-    r = run_multi_robot(agent, seed=seed+1000, num_robots=5, device=dev)
+    r = run_multi_robot(agent, seed=seed + 1000, num_robots=5, device=dev)
     mixed_results.append(r)
-    if (seed+1) % 10 == 0:
+    if (seed + 1) % 10 == 0:
         print(f"  episode {seed+1}/{N_EPISODES} done")
 
 # ===== Compute metrics =====
@@ -55,12 +68,13 @@ def summarize_static(eps):
     dists = [e["path_length"] for e in eps if e["success"]]
     return {
         "episodes": n,
-        "success_rate": round(100*succ/n, 1),
-        "collision_rate": round(100*coll/n, 1),
-        "timeout_rate": round(100*timeout/n, 1),
+        "success_rate": round(100 * succ / n, 1),
+        "collision_rate": round(100 * coll / n, 1),
+        "timeout_rate": round(100 * timeout / n, 1),
         "avg_completion_time": round(np.mean(times), 2) if times else None,
         "avg_path_length": round(np.mean(dists), 2) if dists else None,
     }
+
 
 def summarize_multi(eps):
     n_ep = len(eps)
@@ -68,7 +82,6 @@ def summarize_multi(eps):
     total_success = 0
     total_collision = 0
     total_timeout = 0
-    times = []
     for e in eps:
         total_robots += e["num_robots"]
         total_success += e["num_success"]
@@ -77,11 +90,12 @@ def summarize_multi(eps):
     return {
         "episodes": n_ep,
         "total_robots": total_robots,
-        "success_rate": round(100*total_success/total_robots, 1),
-        "collision_rate": round(100*total_collision/total_robots, 1),
-        "timeout_rate": round(100*total_timeout/total_robots, 1),
+        "success_rate": round(100 * total_success / total_robots, 1),
+        "collision_rate": round(100 * total_collision / total_robots, 1),
+        "timeout_rate": round(100 * total_timeout / total_robots, 1),
         "avg_completion_time": round(np.mean([e["completion_time"] for e in eps]), 2),
     }
+
 
 summary = {
     "static_only": summarize_static(static_results),
@@ -92,7 +106,16 @@ summary = {
 print("\n===== SUMMARY =====")
 print(json.dumps(summary, indent=2))
 
-out = "/home/user/Doubao/chats/10006173868345602/navrl_hw_results.json"
+out = os.path.join(THIS_DIR, "navrl_hw_results.json")
 with open(out, "w") as f:
-    json.dump({"summary": summary, "static_episodes": [{k:v for k,v in e.items() if k not in ("trajectory","obstacles")} for e in static_results]}, f, indent=2)
+    json.dump(
+        {
+            "summary": summary,
+            "static_episodes": [
+                {k: v for k, v in e.items() if k not in ("trajectory", "obstacles")}
+                for e in static_results
+            ],
+        },
+        f, indent=2,
+    )
 print(f"\nSaved: {out}")

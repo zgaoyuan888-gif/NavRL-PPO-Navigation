@@ -6,8 +6,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 import os
 
-OUT = '/home/user/Doubao/chats/10006173868345602'
-CHART = os.path.join(OUT, 'navrl_charts')
+OUT = os.path.dirname(os.path.abspath(__file__))
+CHART = os.path.join(OUT, 'figures')
 
 doc = Document()
 for s in doc.sections:
