@@ -21,6 +21,7 @@ Paper: Xu et al., *NavRL: Learning Safe Flight in Dynamic Environments*, IEEE RA
 | Static-only episode | `src/scripts/navrl_headless.py` → `run_single()` |
 | Dynamic obstacles (peer robots) are defined | `src/scripts/navrl_headless.py` → `crossing_start_goals()` |
 | Dynamic obstacles are simulated / passed to the policy | `src/scripts/navrl_headless.py` → `run_multi_robot()`; `src/quick-demos/utils.py` → `get_dyn_obs_state()` |
+| Independent moving obstacles (1/2/4 actor videos) | `src/scripts/dynamic_obstacles.py` → `DYNAMIC_SCENARIOS`, `run_dynamic_episode()`; `render_dynamic_videos.py` |
 | What this revision changed | §7 below (crossing layouts + `min_inter_robot_distance`) |
 
 ---
@@ -131,9 +132,12 @@ and `navrl_hw_results.json` are outputs of the scripts above, not source code.
 | **Static obstacles** | `generate_obstacles_grid()` in `src/quick-demos/env.py` — grid field of static circles, radius 0.3–0.5 m. | `get_ray_cast()` in `src/quick-demos/utils.py` — 36-beam LiDAR returning the static-clearance tensor. | `run_single()` in `src/scripts/navrl_headless.py` (lines 148–201); the dynamic-obstacle tensor is `torch.zeros((1, 1, 5, 10))`, so no moving agent is supplied. | `src/quick-demos/simple-navigation.py`, `random-navigation.py` |
 | **Dynamic obstacles** | Peer robots in the crossing multi-robot scenarios (B: 4 robots, C: 5 robots); their start/goal pairs are defined by `crossing_start_goals()` and their paths intersect. | `get_dyn_obs_state()` in `src/quick-demos/utils.py` — packs the 5 nearest agents into the 1×5×10 tensor (relative position, 2-D distance, z distance, local velocity, width/height hints). | `run_multi_robot()` in `src/scripts/navrl_headless.py` (lines 204–300); every robot calls `get_dyn_obs_state()` with the others' positions/velocities, then `agent.plan(state, static_obs, dyn_obs, direction)`. | `src/quick-demos/multi-robot-navigation.py` |
 
-> Note: in this project the "dynamic obstacles" are the other robots in the
-> multi-robot scenarios; the static circle field is still sensed by the LiDAR in
-> every scenario.
+> Note: two kinds of dynamic obstacles are included:
+> (1) peer robots in the multi-robot scenarios B/C (paths cross, minimum
+> separation 0.53 / 0.41 m), and (2) independent moving actors in
+> `src/scripts/dynamic_obstacles.py`, recorded in the three
+> `videos/dynamic_*.gif` clips.  The static circle field is still sensed by the
+> LiDAR in A/B/C.
 
 ### Static obstacles — defined / generated / detected
 
@@ -251,4 +255,42 @@ all zeros by construction.
 2. `README.md` §1 → B is "4 robots, crossing paths", C is "5 robots, crossing paths + static field".
 3. `videos/scenario_B_multi4.gif` → the four trails visibly meet in the middle and steer apart.
 4. `src/scripts/navrl_headless.py` lines 96–129 and 204–300 → the crossing layout and the metric.
+
+---
+
+## 8. Independent dynamic-obstacle videos (2026-12-04)
+
+The review asked for **three dynamic-obstacle videos**.  Scenarios B/C use peer
+robots; to make the dynamic obstacles unambiguous, this revision adds three clips
+with free-moving circular actors that are not robots:
+
+| Clip | Actors | Behaviour | Result |
+|---|---|---|---|
+| `videos/dynamic_single.gif` | 1 | crosses the ego path at y = 0 | reached, 0 collisions, min clearance 0.84 m |
+| `videos/dynamic_pair.gif` | 2 | opposite directions at y = ±6 | reached, 0 collisions, min clearance 0.71 m |
+| `videos/dynamic_crowd.gif` | 4 | staggered at y = −9, −3, 3, 9 | reached, 0 collisions, min clearance 1.05 m |
+
+The field is empty on purpose (no static circles) so the moving actors are
+clearly visible; the mixed static+dynamic case is scenario C.  Each actor is
+fed to the policy through `get_dyn_obs_state()` exactly like a peer robot, and
+the ego policy is unchanged.
+
+### 8.1 Where the code is
+
+| File | Function / section | What it does |
+|---|---|---|
+| `src/scripts/dynamic_obstacles.py` | `ActorSpec`, `DynamicScenario` | Actor definition: lane `y`, velocity `vx`, start `x0`, radius 0.35 m; bounces in x ∈ [−12, 12]. |
+| `src/scripts/dynamic_obstacles.py` | `DYNAMIC_SCENARIOS` | The three scenarios: `single`, `pair`, `crowd`. |
+| `src/scripts/dynamic_obstacles.py` | `run_dynamic_episode()` | Ego starts at (0, −18), goal (0, 18); builds `dyn_obs` each step, integrates the policy, checks actor collision, returns metrics + trajectories. |
+| `render_dynamic_videos.py` | `render()` / `_draw_frame()` | Runs one episode per scenario and writes MP4 + GIF with orange actors, velocity arrows and clearance HUD. |
+
+### 8.2 Reproduce
+
+```bash
+python render_dynamic_videos.py
+# -> videos/dynamic_single.mp4/.gif, dynamic_pair.*, dynamic_crowd.*
+```
+
+Each clip is deterministic (seed 0).  Metrics printed by the script match the
+table above.
 
