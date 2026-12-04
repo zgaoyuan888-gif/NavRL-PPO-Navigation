@@ -28,7 +28,7 @@ python run_hw_eval.py                 # 30 episodes × 3 scenarios → navrl_hw_
 | Checkpoint weights | `checkpoints/` · `src/quick-demos/ckpts/` |
 | Raw results & written report | `navrl_hw_results.json` · `NavRL_Homework_Report.docx` |
 | Video re-render script (peer robots) | [`render_videos.py`](render_videos.py) |
-| **Independent dynamic-obstacle videos** | [`render_dynamic_videos.py`](render_dynamic_videos.py) · [`src/scripts/dynamic_obstacles.py`](src/scripts/dynamic_obstacles.py) |
+| **Dense dynamic-obstacle videos** (10/12/15 actors) | [`render_dynamic_videos.py`](render_dynamic_videos.py) · [`src/scripts/dynamic_obstacles.py`](src/scripts/dynamic_obstacles.py) |
 
 | Scenario | Robots | Obstacle field | Episodes | Success | Collision |
 |---|---|---|---|---|---|
@@ -64,33 +64,33 @@ editorial title cards). The per-scenario clips below are the authoritative video
 
 [full-quality MP4](videos/scenario_D_crossing3.mp4)
 
-### Dynamic-obstacle videos — independent moving actors (1 / 2 / 4)
+### Dynamic-obstacle videos — 10 / 12 / 15 fast actors in the static field
 
-These three clips isolate **dynamic obstacles**: the orange circles are free-moving actors, not
-peer robots. They cross the ego robot's path at constant velocity and are fed to the policy
-through the same `get_dyn_obs_state()` tensor. The field is intentionally empty (no static
-circles) so the moving obstacles are unambiguous; the static+dynamic case is scenario C.
+These three clips use the **same 100-circle static field as scenario A**, plus orange moving
+actors: 10 actors at 1.5 m/s, 12 actors at 1.5 m/s, and 15 actors at 1.2 m/s. The actors bounce
+off the gray static circles (they do not pass through them), are fed to the policy through
+`get_dyn_obs_state()`, and are drawn together with the red 36-beam LiDAR.
 
-| Clip | Moving actors | Result | Min clearance |
-|---|---|---|---|
-| `dynamic_single` | 1 | reached, 0 collision | 0.84 m |
-| `dynamic_pair` | 2, opposite directions | reached, 0 collision | 0.71 m |
-| `dynamic_crowd` | 4, staggered | reached, 0 collision | 1.05 m |
+| Clip | Moving actors | Speed | Result | Min clearance |
+|---|---|---|---|---|
+| `dynamic_ten` | 10 | 1.5 m/s | reached, 0 collision | 0.26 m |
+| `dynamic_twelve` | 12 | 1.5 m/s | reached, 0 collision | 0.42 m |
+| `dynamic_fifteen` | 15 | 1.2 m/s | reached, 0 collision | 0.42 m |
 
 These three are qualitative dynamic-obstacle demos; the 30-episode statistics are scenarios A/B/C.
 
-![1 moving obstacle](videos/dynamic_single.gif)
+![10 moving actors](videos/dynamic_ten.gif)
 
-![2 moving obstacles](videos/dynamic_pair.gif)
+![12 moving actors](videos/dynamic_twelve.gif)
 
-![4 moving obstacles](videos/dynamic_crowd.gif)
+![15 moving actors](videos/dynamic_fifteen.gif)
 
 Code: [`src/scripts/dynamic_obstacles.py`](src/scripts/dynamic_obstacles.py) (actor model +
 episode runner) and [`render_dynamic_videos.py`](render_dynamic_videos.py) (recording).
 Re-render with:
 
 ```bash
-python render_dynamic_videos.py          # -> videos/dynamic_{single,pair,crowd}.mp4 / .gif
+python render_dynamic_videos.py          # -> videos/dynamic_{ten,twelve,fifteen}.mp4 / .gif
 ```
 
 The red rays in Scenario A are the 36-beam LiDAR; the growing lines behind each robot are the
@@ -224,7 +224,7 @@ NavRL-PPO-Navigation/
 └── videos/
     ├── NavRL_Demo_Video.mp4      # ~48 s A+B+C demo
     ├── scenario_{A,B,C,D}_*.mp4  # per-scenario clips
-    ├── dynamic_{single,pair,crowd}.mp4  # independent moving-obstacle clips
+    ├── dynamic_{ten,twelve,fifteen}.mp4  # 10/12/15 moving-obstacle clips
     └── *.gif                     # README previews
 ```
 

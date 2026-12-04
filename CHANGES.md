@@ -21,7 +21,7 @@ Paper: Xu et al., *NavRL: Learning Safe Flight in Dynamic Environments*, IEEE RA
 | Static-only episode | `src/scripts/navrl_headless.py` → `run_single()` |
 | Dynamic obstacles (peer robots) are defined | `src/scripts/navrl_headless.py` → `crossing_start_goals()` |
 | Dynamic obstacles are simulated / passed to the policy | `src/scripts/navrl_headless.py` → `run_multi_robot()`; `src/quick-demos/utils.py` → `get_dyn_obs_state()` |
-| Independent moving obstacles (1/2/4 actor videos) | `src/scripts/dynamic_obstacles.py` → `DYNAMIC_SCENARIOS`, `run_dynamic_episode()`; `render_dynamic_videos.py` |
+| Dense moving obstacles (10/12/15 actor videos) | `src/scripts/dynamic_obstacles.py` → `DYNAMIC_SCENARIOS`, `run_dynamic_episode()`; `render_dynamic_videos.py` |
 | What this revision changed | §7 below (crossing layouts + `min_inter_robot_distance`) |
 
 ---
@@ -258,39 +258,40 @@ all zeros by construction.
 
 ---
 
-## 8. Independent dynamic-obstacle videos (2026-12-04)
+## 8. Dense dynamic-obstacle videos (2026-12-04)
 
-The review asked for **three dynamic-obstacle videos**.  Scenarios B/C use peer
-robots; to make the dynamic obstacles unambiguous, this revision adds three clips
-with free-moving circular actors that are not robots:
+The review asked for **three dynamic-obstacle videos** with many, fast obstacles
+in the same kind of field as the static scenario.  These clips therefore use the
+same 100-circle static field as scenario A, plus 10/12/15 orange moving actors:
 
-| Clip | Actors | Behaviour | Result |
-|---|---|---|---|
-| `videos/dynamic_single.gif` | 1 | crosses the ego path at y = 0 | reached, 0 collisions, min clearance 0.84 m |
-| `videos/dynamic_pair.gif` | 2 | opposite directions at y = ±6 | reached, 0 collisions, min clearance 0.71 m |
-| `videos/dynamic_crowd.gif` | 4 | staggered at y = −9, −3, 3, 9 | reached, 0 collisions, min clearance 1.05 m |
+| Clip | Actors | Actor speed | Result | Min clearance |
+|---|---|---|---|---|
+| `videos/dynamic_ten.gif` | 10 | 1.5 m/s | reached, 0 collisions | 0.26 m |
+| `videos/dynamic_twelve.gif` | 12 | 1.5 m/s | reached, 0 collisions | 0.42 m |
+| `videos/dynamic_fifteen.gif` | 15 | 1.2 m/s | reached, 0 collisions | 0.42 m |
 
-The field is empty on purpose (no static circles) so the moving actors are
-clearly visible; the mixed static+dynamic case is scenario C.  Each actor is
-fed to the policy through `get_dyn_obs_state()` exactly like a peer robot, and
-the ego policy is unchanged.
+The actors bounce off the gray static circles and the ±14 m boundary, so they do
+not pass through the static field.  They are fed to the policy through
+`get_dyn_obs_state()` exactly like peer robots; the ego policy is unchanged.  The
+renderer also draws the red 36-beam LiDAR, matching the static-scenario style.
 
 ### 8.1 Where the code is
 
 | File | Function / section | What it does |
 |---|---|---|
-| `src/scripts/dynamic_obstacles.py` | `ActorSpec`, `DynamicScenario` | Actor definition: lane `y`, velocity `vx`, start `x0`, radius 0.35 m; bounces in x ∈ [−12, 12]. |
-| `src/scripts/dynamic_obstacles.py` | `DYNAMIC_SCENARIOS` | The three scenarios: `single`, `pair`, `crowd`. |
-| `src/scripts/dynamic_obstacles.py` | `run_dynamic_episode()` | Ego starts at (0, −18), goal (0, 18); builds `dyn_obs` each step, integrates the policy, checks actor collision, returns metrics + trajectories. |
-| `render_dynamic_videos.py` | `render()` / `_draw_frame()` | Runs one episode per scenario and writes MP4 + GIF with orange actors, velocity arrows and clearance HUD. |
+| `src/scripts/dynamic_obstacles.py` | `DynamicScenario` | Scenario fields: `n_actors`, `speed`, `seed`. |
+| `src/scripts/dynamic_obstacles.py` | `_spawn_actors()` | Samples actors in free space (clearance from static circles), with random directions and speed. |
+| `src/scripts/dynamic_obstacles.py` | `_reflect_actor()` | Moves an actor; reflects it off static circles and the boundary. |
+| `src/scripts/dynamic_obstacles.py` | `run_dynamic_episode()` | Ego starts at (0, −18), goal (0, 18); builds `dyn_obs` each step, integrates the policy, checks ego-vs-static and ego-vs-actor collisions, returns metrics + trajectories + obstacles. |
+| `render_dynamic_videos.py` | `render()` / `_draw_frame()` | Runs one episode per scenario and writes MP4 + GIF with gray static circles, red LiDAR, orange actors, velocity arrows and clearance HUD. |
 
 ### 8.2 Reproduce
 
 ```bash
 python render_dynamic_videos.py
-# -> videos/dynamic_single.mp4/.gif, dynamic_pair.*, dynamic_crowd.*
+# -> videos/dynamic_ten.mp4/.gif, dynamic_twelve.*, dynamic_fifteen.*
 ```
 
-Each clip is deterministic (seed 0).  Metrics printed by the script match the
-table above.
+Each clip is deterministic (fixed scenario seed).  Metrics printed by the script
+match the table above.
 
