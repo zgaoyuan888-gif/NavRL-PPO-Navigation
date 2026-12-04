@@ -21,7 +21,7 @@ Paper: Xu et al., *NavRL: Learning Safe Flight in Dynamic Environments*, IEEE RA
 | Static-only episode | `src/scripts/navrl_headless.py` → `run_single()` |
 | Dynamic obstacles (peer robots) are defined | `src/scripts/navrl_headless.py` → `crossing_start_goals()` |
 | Dynamic obstacles are simulated / passed to the policy | `src/scripts/navrl_headless.py` → `run_multi_robot()`; `src/quick-demos/utils.py` → `get_dyn_obs_state()` |
-| Dense moving obstacles (10/12/15 actor videos) | `src/scripts/dynamic_obstacles.py` → `DYNAMIC_SCENARIOS`, `run_dynamic_episode()`; `render_dynamic_videos.py` |
+| Mixed static + dynamic videos (3 robots) | `src/scripts/mixed_scenarios.py` → `MIXED_SCENARIOS`, `run_mixed_episode()`; `render_mixed_videos.py` |
 | What this revision changed | §7 below (crossing layouts + `min_inter_robot_distance`) |
 
 ---
@@ -135,9 +135,9 @@ and `navrl_hw_results.json` are outputs of the scripts above, not source code.
 > Note: two kinds of dynamic obstacles are included:
 > (1) peer robots in the multi-robot scenarios B/C (paths cross, minimum
 > separation 0.53 / 0.41 m), and (2) independent moving actors in
-> `src/scripts/dynamic_obstacles.py`, recorded in the three
-> `videos/dynamic_*.gif` clips.  The static circle field is still sensed by the
-> LiDAR in A/B/C.
+> `src/scripts/mixed_scenarios.py`, recorded in the three
+> `videos/mixed_scene{1,2,3}.gif` clips.  The static circle field is still
+> sensed by the LiDAR in A/B/C.
 
 ### Static obstacles — defined / generated / detected
 
@@ -258,38 +258,39 @@ all zeros by construction.
 
 ---
 
-## 8. Dense dynamic-obstacle videos (2026-12-04)
+## 8. Mixed static + dynamic videos (2026-12-04, reference format)
 
-The review asked for **three dynamic-obstacle videos** with many, fast obstacles
-in the same kind of field as the static scenario.  These clips therefore use the
-same 100-circle static field as scenario A, plus 10/12/15 orange moving actors:
+The review asked for **three dynamic-obstacle videos** in the format of the
+reference clip: multiple goal-seeking robots, gray static circles, orange moving
+obstacles, and a `step / time / reached` HUD.
 
-| Clip | Actors | Actor speed | Result | Min clearance |
-|---|---|---|---|---|
-| `videos/dynamic_ten.gif` | 10 | 1.5 m/s | reached, 0 collisions | 0.26 m |
-| `videos/dynamic_twelve.gif` | 12 | 1.5 m/s | reached, 0 collisions | 0.42 m |
-| `videos/dynamic_fifteen.gif` | 15 | 1.2 m/s | reached, 0 collisions | 0.42 m |
+Each clip therefore has **3 robots**, **8 gray static circles**, and **8-10
+orange moving actors** (speed 1.2 m/s):
 
-The actors bounce off the gray static circles and the ±14 m boundary, so they do
-not pass through the static field.  They are fed to the policy through
-`get_dyn_obs_state()` exactly like peer robots; the ego policy is unchanged.  The
-renderer also draws the red 36-beam LiDAR, matching the static-scenario style.
+| Clip | Robots | Static | Dynamic | Result | Min clearance |
+|---|---|---|---|---|---|
+| `videos/mixed_scene1.gif` | 3 | 8 | 8 | reached 3/3, 0 collisions | 0.25 m |
+| `videos/mixed_scene2.gif` | 3 | 8 | 10 | reached 3/3, 0 collisions | 0.29 m |
+| `videos/mixed_scene3.gif` | 3 | 8 | 8 | reached 3/3, 0 collisions | 0.18 m |
+
+The three scenes use different seeds/maps.  The actors bounce off the static
+circles and are fed to every robot through `get_dyn_obs_state()`; the policy is
+unchanged.  Raw metrics: `mixed_results.json`.
 
 ### 8.1 Where the code is
 
 | File | Function / section | What it does |
 |---|---|---|
-| `src/scripts/dynamic_obstacles.py` | `DynamicScenario` | Scenario fields: `n_actors`, `speed`, `seed`. |
-| `src/scripts/dynamic_obstacles.py` | `_spawn_actors()` | Samples actors in free space (clearance from static circles), with random directions and speed. |
-| `src/scripts/dynamic_obstacles.py` | `_reflect_actor()` | Moves an actor; reflects it off static circles and the boundary. |
-| `src/scripts/dynamic_obstacles.py` | `run_dynamic_episode()` | Ego starts at (0, −18), goal (0, 18); builds `dyn_obs` each step, integrates the policy, checks ego-vs-static and ego-vs-actor collisions, returns metrics + trajectories + obstacles. |
-| `render_dynamic_videos.py` | `render()` / `_draw_frame()` | Runs one episode per scenario and writes MP4 + GIF with gray static circles, red LiDAR, orange actors, velocity arrows and clearance HUD. |
+| `src/scripts/mixed_scenarios.py` | `MixedScenario` | Scenario fields: `n_robots`, `n_static`, `n_actors`, `speed`, `seed`. |
+| `src/scripts/mixed_scenarios.py` | `make_static()` / `make_pose()` | Builds the static map and samples non-overlapping robot starts/goals. |
+| `src/scripts/mixed_scenarios.py` | `run_mixed_episode()` | Runs the 3 robots, moves/bounces the actors, checks robot-robot / robot-static / robot-actor collisions, returns metrics + trajectories. |
+| `render_mixed_videos.py` | `render()` / `_draw_frame()` | Renders MP4 + GIF in the reference style (robots, goals, trails, orange actors, gray static, `reached k/3` HUD) and writes `mixed_results.json`. |
 
 ### 8.2 Reproduce
 
 ```bash
-python render_dynamic_videos.py
-# -> videos/dynamic_ten.mp4/.gif, dynamic_twelve.*, dynamic_fifteen.*
+python render_mixed_videos.py
+# -> videos/mixed_scene{1,2,3}.mp4/.gif + mixed_results.json
 ```
 
 Each clip is deterministic (fixed scenario seed).  Metrics printed by the script
