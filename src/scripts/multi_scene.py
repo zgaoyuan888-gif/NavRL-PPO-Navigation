@@ -4,11 +4,13 @@ Scene 1 of the assignment is the existing static-only video
 (``scenario_A_static_single``).  This module builds the other two required
 videos:
 
-* ``dynamic``: 3 robots, NO static circles, 8 moving actors;
+* ``dynamic``: 3 robots, NO static circles, 6 moving actors;
 * ``mixed``:   3 robots, 8 static circles, 8 moving actors.
 
-Both use the same robot starts/goals (seed 0), so the two clips look like the
-same simulation with/without the static field.
+Actors are 0.5 m in radius, matching the static-circle scale, and are rendered
+as plain orange balls (no velocity arrows, no trails).  Both use the same robot
+starts/goals (seed 0), so the two clips look like the same simulation
+with/without the static field.
 """
 from dataclasses import dataclass
 
@@ -18,7 +20,7 @@ import torch
 from navrl_headless import DEFAULT_CFG, set_seed, clearance, GOAL_REACHED_THRESHOLD
 from utils import get_robot_state, get_ray_cast, get_dyn_obs_state
 
-ACTOR_RADIUS = 0.30
+ACTOR_RADIUS = 0.50
 BOUND = 13.0
 
 

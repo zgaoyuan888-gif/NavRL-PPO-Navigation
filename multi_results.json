@@ -13,7 +13,7 @@
       "actor_speed": 1.0,
       "steps": 97,
       "completion_time": 9.7,
-      "min_clearance": 0.974
+      "min_clearance": 0.774
     },
     {
       "scenario": "mixed",
@@ -28,7 +28,7 @@
       "actor_speed": 1.2,
       "steps": 147,
       "completion_time": 14.7,
-      "min_clearance": 0.245
+      "min_clearance": 0.248
     }
   ]
 }

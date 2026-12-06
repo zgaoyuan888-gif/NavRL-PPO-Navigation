@@ -136,8 +136,8 @@ and `navrl_hw_results.json` are outputs of the scripts above, not source code.
 > (1) peer robots in the multi-robot scenarios B/C (paths cross, minimum
 > separation 0.53 / 0.41 m), and (2) independent moving actors in
 > `src/scripts/multi_scene.py`, recorded in `videos/multi_dynamic.gif` and
-> `videos/multi_mixed.gif`.  The static circle field is still sensed by the
-> LiDAR in A/B/C.
+> `videos/multi_mixed.gif`.  The static circle field is still
+> sensed by the LiDAR in A/B/C.
 
 ### Static obstacles — defined / generated / detected
 
@@ -262,22 +262,24 @@ all zeros by construction.
 
 The assignment specifies three videos:
 
-1. static obstacles only — `videos/scenario_A_static_single.gif` (1 robot);
-2. pure dynamic obstacles, 3 robots — `videos/multi_dynamic.gif` (0 static,
+1. static obstacles only - `videos/scenario_A_static_single.gif` (1 robot);
+2. pure dynamic obstacles, 3 robots - `videos/multi_dynamic.gif` (0 static,
    6 moving obstacles);
-3. static + dynamic obstacles, 3 robots — `videos/multi_mixed.gif` (8 static,
+3. static + dynamic obstacles, 3 robots - `videos/multi_mixed.gif` (8 static,
    8 moving obstacles).
 
 | Video | Robots | Static | Dynamic | Result | Time | Min clearance |
 |---|---|---|---|---|---|---|
 | `scenario_A_static_single` | 1 | 100 | 0 | reached 1/1, 0 collisions | 9.3 s | 0.26 m |
-| `multi_dynamic` | 3 | 0 | 6 | reached 3/3, 0 collisions | 9.7 s | 0.97 m |
+| `multi_dynamic` | 3 | 0 | 6 | reached 3/3, 0 collisions | 9.7 s | 0.77 m |
 | `multi_mixed` | 3 | 8 | 8 | reached 3/3, 0 collisions | 14.7 s | 0.25 m |
 
 The two 3-robot scenes share the same robot starts and goals (seed 0), so the
 second and third videos differ only by whether the gray static field is present.
 The moving actors are fed to the policy through `get_dyn_obs_state()`; the
-policy/checkpoint is unchanged.
+policy/checkpoint is unchanged.  Actors are 0.5 m in radius - the same visual
+size as the static circles - and are rendered as plain orange balls with **no
+velocity arrows and no trails**.
 
 ### 8.1 Where the code is
 
@@ -285,7 +287,7 @@ policy/checkpoint is unchanged.
 |---|---|---|
 | `src/scripts/multi_scene.py` | `MultiScene` | Scenario fields: `seed`, `n_static`, `n_actors`, `speed`. |
 | `src/scripts/multi_scene.py` | `run_scene()` | Runs 3 robots, spawns/bounces the actors, checks robot-robot / robot-static / robot-actor collisions, returns metrics + trajectories. |
-| `render_multi_scenes.py` | `render()` | Renders `multi_dynamic` and `multi_mixed` with 3 colored robots, goals, trails, orange actors, gray static field (when present), and a `reached k/3` HUD. |
+| `render_multi_scenes.py` | `render()` | Renders `multi_dynamic` and `multi_mixed` with 3 colored robots, their goals/trails, plain orange actor balls (no trails or arrows), the gray static field when present, and a `reached k/3` HUD. |
 
 ### 8.2 Reproduce
 

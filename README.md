@@ -75,14 +75,15 @@ The three required videos are:
 3. **Static + dynamic** — 3 robots, 8 gray static circles, 8 orange moving obstacles
    (`videos/multi_mixed.gif`).
 
-All three use the same policy/checkpoint.  The two 3-robot scenes use the same robot
-starts and goals, so the second and third clips differ only by the presence of the static
-field.
+All three use the same policy/checkpoint. The two 3-robot scenes use the same robot starts and
+goals, so the second and third clips differ only by the presence of the static field. The moving
+obstacles are drawn as **plain orange balls with radius 0.5 m**—the same visual size as the static
+circles—**without trails or velocity arrows**.
 
 | Video | Robots | Static | Dynamic | Result | Time | Min clearance |
 |---|---|---|---|---|---|---|
 | `scenario_A_static_single` | 1 | 100 | 0 | reached 1/1, 0 collision | 9.3 s | 0.26 m |
-| `multi_dynamic` | 3 | 0 | 6 | reached 3/3, 0 collision | 9.7 s | 0.97 m |
+| `multi_dynamic` | 3 | 0 | 6 | reached 3/3, 0 collision | 9.7 s | 0.77 m |
 | `multi_mixed` | 3 | 8 | 8 | reached 3/3, 0 collision | 14.7 s | 0.25 m |
 
 ![Pure dynamic: 3 robots, 6 moving obstacles](videos/multi_dynamic.gif)

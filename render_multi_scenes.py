@@ -64,16 +64,9 @@ def _draw(ax, result, k, fps):
                             edgecolor="none", zorder=1))
 
     for traj in actors:
-        aidx = _idx(traj, k)
-        lo = max(0, aidx - 12)
-        ax.plot(traj[lo:aidx + 1, 0], traj[lo:aidx + 1, 1], "--", lw=0.8,
-                color=ACTOR_COLOR, alpha=0.5, zorder=2)
-        p = traj[aidx]
-        ax.add_patch(Circle(p, 0.30, facecolor=ACTOR_COLOR, edgecolor="black",
-                            lw=0.6, zorder=5))
-        ax.annotate("", xy=(p[0] + 0.8, p[1]), xytext=(p[0], p[1]),
-                    arrowprops=dict(arrowstyle="-|>", color="black", lw=1.0),
-                    zorder=6)
+        p = traj[_idx(traj, k)]
+        ax.add_patch(Circle(p, 0.50, facecolor=ACTOR_COLOR, edgecolor="none",
+                            zorder=5))
 
     for i, traj in enumerate(robots):
         color = ROBOT_COLORS[i % len(ROBOT_COLORS)]
