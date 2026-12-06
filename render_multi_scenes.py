@@ -45,10 +45,7 @@ def _draw(ax, result, k, fps):
     ax.set_xlim(-20, 20)
     ax.set_ylim(-20, 20)
     ax.set_aspect("equal")
-    ax.set_facecolor("#FAFAFA")
-    ax.grid(True, color="#E0E0E0", linewidth=0.5)
-    ax.set_xlabel("x position (m)")
-    ax.set_ylabel("y position (m)")
+    ax.set_facecolor("#fdf6e3")
 
     robots = [np.array(t) for t in result["robot_trajectories"]]
     actors = [np.array(t) for t in result["actor_trajectories"]]
@@ -94,7 +91,7 @@ def render(key, agent, fps=10):
     n = max(max(len(t) for t in robots), max(len(t) for t in actors))
 
     fig, ax = plt.subplots(figsize=(8, 8))
-    fig.patch.set_facecolor("#FAFAFA")
+    fig.patch.set_facecolor("#fefcfb")
     frames = []
     for k in range(n):
         _draw(ax, result, k, fps)

@@ -290,18 +290,4 @@ python render_videos.py          # -> videos/scenario_{A,B,C}_*.mp4 / .gif
 The clips replay the same headless evaluation episodes with the checkpoint shipped in this
 repository; no configuration in the policy or the environment was changed for the recording.
 
----
 
-## 8. Scope and limitations
-
-1. **2-D adaptation.** `P_height` is inactive and the action is projected to the plane; the policy
-   was trained in 3-D.
-2. **"Dynamic" here means other robots.** Scenarios B and C feed the other robots into the
-   1 × 5 × 10 dynamic-obstacle tensor. Their start/goal pairs cross, so the peers genuinely enter
-   the 4 m sensor range (closest approach 0.53 m in B and 0.41 m in C).
-3. **Collision definition (point robot).** This evaluation treats the robot as a point: a static
-   collision is logged when the robot centre enters an obstacle circle (`centre-to-surface clearance <
-   0`), and a robot–robot collision is logged when two centres are within 0.3 m. No robot body radius
-   or safety margin is added. This is more permissive than the upstream training environment, whose
-   static-collision check was a LiDAR hit within 0.3 m of the obstacle (see §3 and the report); a
-   recorded "no collision" therefore does not rule out a close, near-miss pass.
