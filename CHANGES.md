@@ -1,8 +1,8 @@
-# Changes Made for This Course Project
+# Repository Changes and Additions
 
-This document answers the two questions asked for the evaluation:
+This document describes how the repository is organized:
 
-1. **Which part of the code comes from the upstream NavRL project, and which part was written/modified for this assignment?**
+1. **Which part of the code comes from the upstream NavRL project, and which part was written/modified for this repository?**
 2. **Where in the code are the static obstacles and the dynamic obstacles?**
 
 Upstream baseline: <https://github.com/Zhefan-Xu/NavRL>
@@ -21,7 +21,7 @@ Paper: Xu et al., *NavRL: Learning Safe Flight in Dynamic Environments*, IEEE RA
 | Static-only episode | `src/scripts/navrl_headless.py` → `run_single()` |
 | Dynamic obstacles (peer robots) are defined | `src/scripts/navrl_headless.py` → `crossing_start_goals()` |
 | Dynamic obstacles are simulated / passed to the policy | `src/scripts/navrl_headless.py` → `run_multi_robot()`; `src/quick-demos/utils.py` → `get_dyn_obs_state()` |
-| Three dynamic videos (1-robot mixed, 3-robot pure, 3-robot mixed) | `src/scripts/single_scene.py`, `src/scripts/multi_scene.py`; `render_single_scene.py`, `render_multi_scenes.py` |
+| Dynamic-obstacle scenarios E–G | `src/scripts/single_scene.py`, `src/scripts/multi_scene.py`; `render_single_scene.py`, `render_multi_scenes.py` |
 | What this revision changed | §7 below (crossing layouts + `min_inter_robot_distance`) |
 
 ---
@@ -46,7 +46,7 @@ The seven files in `src/quick-demos/` are byte-identical to the upstream
 `quick-demos/` folder; no line in them was edited.
 
 **Upstream original vs this repo:** the seven files above match the upstream
-source line-for-line; every file listed in §2 was added for this assignment,
+source line-for-line; every file listed in §2 was added for this repository,
 and no upstream source file was edited.
 
 ---
@@ -79,8 +79,8 @@ path length, clearance) can be logged to JSON.
 | `build_scenario()` | 79–93 | Reproduces obstacle / start / goal generation of the demos. | Reuse the official sampling instead of reimplementing it. |
 | `crossing_start_goals()` | 96–129 | **NEW crossing layouts.** 4 robots = two head-on pairs; 5 robots = two pairs + one vertical; other counts fall back to an antipodal circle. The paths intersect, so peers enter the 4 m dynamic-obstacle range. | Fix the old parallel layout, which kept every peer outside the sensor range (dynamic tensor all-zero). |
 | `single_robot_step()` | 132–145 | One policy step + integration, mirroring `update()` in the demos. | Shared step used by the single-robot loop. |
-| `run_single()` | 148–201 | **Static-obstacle episode.** The dynamic-obstacle tensor is kept at zeros; only the static circle field sensed by the LiDAR matters. | Provide the static-obstacle scenario the assignment requires. |
-| `run_multi_robot()` | 204–300 | **Dynamic-obstacle episode.** Peer robots are fed to the policy through `get_dyn_obs_state()`, which builds the 1×5×10 dynamic-obstacle tensor; `layout="crossing"` (default) makes their paths intersect and logs `min_inter_robot_distance`. | Provide the dynamic / multi-robot scenario the assignment requires. |
+| `run_single()` | 148–201 | **Static-obstacle episode.** The dynamic-obstacle tensor is kept at zeros; only the static circle field sensed by the LiDAR matters. | Provides the static-obstacle scenario. |
+| `run_multi_robot()` | 204–300 | **Dynamic-obstacle episode.** Peer robots are fed to the policy through `get_dyn_obs_state()`, which builds the 1×5×10 dynamic-obstacle tensor; `layout="crossing"` (default) makes their paths intersect and logs `min_inter_robot_distance`. | Provides the dynamic / multi-robot scenario. |
 
 **What was changed here versus the demos:** only the visualization front-end and
 the metric logging. The observation, the network call, the action clipping and
@@ -136,8 +136,9 @@ and `navrl_hw_results.json` are outputs of the scripts above, not source code.
 > (1) peer robots in the multi-robot scenarios B/C (paths cross, minimum
 > separation 0.53 / 0.41 m), and (2) independent moving actors in
 > `src/scripts/single_scene.py` and `src/scripts/multi_scene.py`, recorded in
-> `videos/single_dynamic.gif`, `videos/multi_dynamic.gif` and
-> `videos/multi_mixed.gif`.  The static circle field is still
+> `videos/scenario_E_single_dynamic.gif`,
+> `videos/scenario_F_multi_dynamic.gif` and
+> `videos/scenario_G_multi_mixed.gif`.  The static circle field is still
 > sensed by the LiDAR in A/B/C.
 
 ### Static obstacles — defined / generated / detected
@@ -259,26 +260,16 @@ all zeros by construction.
 
 ---
 
-## 8. Three dynamic-obstacle videos + static reference (2026-12-04)
+## 8. Dynamic-obstacle scenarios E–G (2026-12-04)
 
-The assignment requires three **dynamic-obstacle** videos, plus the static-only
-reference:
+The repository extends the existing A–D scenarios with three dynamic-obstacle
+scenarios.  Scenario A remains the static-only reference.
 
-1. static reference - `videos/scenario_A_static_single.gif` (1 robot, 100 static,
-   0 dynamic);
-2. dynamic video 1 - `videos/single_dynamic.gif` (1 robot, 100 static,
-   6 dynamic);
-3. dynamic video 2 - `videos/multi_dynamic.gif` (3 robots, 0 static,
-   6 dynamic);
-4. dynamic video 3 - `videos/multi_mixed.gif` (3 robots, 8 static,
-   8 dynamic).
-
-| Video | Robots | Static | Dynamic | Result | Time | Min clearance |
-|---|---|---|---|---|---|---|
-| `scenario_A_static_single` | 1 | 100 | 0 | reached 1/1, 0 collisions | 9.3 s | 0.26 m |
-| `single_dynamic` | 1 | 100 | 6 | reached 1/1, 0 collisions | 9.1 s | 0.29 m |
-| `multi_dynamic` | 3 | 0 | 6 | reached 3/3, 0 collisions | 9.7 s | 0.77 m |
-| `multi_mixed` | 3 | 8 | 8 | reached 3/3, 0 collisions | 14.7 s | 0.25 m |
+| Scenario | Video | Robots | Static | Dynamic | Result | Time | Min clearance |
+|---|---|---|---|---|---|---|---|
+| E | `videos/scenario_E_single_dynamic.gif` | 1 | 100 | 6 | reached 1/1, 0 collisions | 9.1 s | 0.29 m |
+| F | `videos/scenario_F_multi_dynamic.gif` | 3 | 0 | 6 | reached 3/3, 0 collisions | 9.7 s | 0.77 m |
+| G | `videos/scenario_G_multi_mixed.gif` | 3 | 8 | 8 | reached 3/3, 0 collisions | 14.7 s | 0.25 m |
 
 The two 3-robot scenes share the same robot starts and goals (seed 0), so they
 differ only by whether the gray static field is present.  The 1-robot dynamic
@@ -300,9 +291,9 @@ are rendered as plain orange balls with **no velocity arrows and no trails**.
 
 ```bash
 python render_single_scene.py
-# -> videos/single_dynamic.mp4/.gif + single_results.json
+# -> videos/scenario_E_single_dynamic.mp4/.gif + single_results.json
 python render_multi_scenes.py
-# -> videos/multi_dynamic.mp4/.gif, videos/multi_mixed.mp4/.gif + multi_results.json
+# -> videos/scenario_F_multi_dynamic.*, videos/scenario_G_multi_mixed.* + multi_results.json
 ```
 
 Each clip is deterministic (fixed scenario seed).  Metrics printed by the scripts

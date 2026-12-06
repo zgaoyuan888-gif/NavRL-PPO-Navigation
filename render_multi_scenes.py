@@ -4,8 +4,8 @@
 The static-only video is the existing ``videos/scenario_A_static_single.gif``.
 These two clips use the same reference-style layout for the multi-robot scenes:
 
-    videos/multi_dynamic.gif  3 robots, 0 static, 6 moving obstacles
-    videos/multi_mixed.gif    3 robots, 8 static, 8 moving obstacles
+    videos/scenario_F_multi_dynamic.gif  3 robots, 0 static, 6 moving obstacles
+    videos/scenario_G_multi_mixed.gif    3 robots, 8 static, 8 moving obstacles
 """
 import argparse
 import json
@@ -31,6 +31,10 @@ from multi_scene import SCENES, DEFAULT_ORDER, run_scene  # noqa: E402
 from agent import Agent  # noqa: E402
 
 VID_DIR = os.path.join(THIS_DIR, "videos")
+OUT_NAMES = {
+    "dynamic": "scenario_F_multi_dynamic",
+    "mixed": "scenario_G_multi_mixed",
+}
 ROBOT_COLORS = ["#1565C0", "#C62828", "#2E7D32"]
 ACTOR_COLOR = "#FB8C00"
 STATIC_COLOR = "#9E9E9E"
@@ -99,8 +103,8 @@ def render(key, agent, fps=10):
         frames.append(np.array(fig.canvas.buffer_rgba())[..., :3])
     plt.close(fig)
 
-    mp4 = os.path.join(VID_DIR, f"multi_{key}.mp4")
-    gif = os.path.join(VID_DIR, f"multi_{key}.gif")
+    mp4 = os.path.join(VID_DIR, f"{OUT_NAMES[key]}.mp4")
+    gif = os.path.join(VID_DIR, f"{OUT_NAMES[key]}.gif")
     with imageio.get_writer(mp4, fps=fps, codec="libx264", quality=8,
                             pixelformat="yuv420p") as writer:
         for frame in frames:

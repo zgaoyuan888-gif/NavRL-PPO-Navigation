@@ -205,10 +205,9 @@ if _st['avg_completion_time'] and _dy['avg_completion_time']:
 bullet(f'Dynamic scenarios use crossing layouts: the closest inter-robot distance is '
        f'{_dy["min_inter_robot_distance"]} m in scenario B and '
        f'{_mx["min_inter_robot_distance"]} m in scenario C.')
-bullet('The three dynamic-obstacle videos are: 1 robot + 100 static + 6 moving '
-       'obstacles (single_dynamic), 3 robots + 6 moving obstacles with no static field '
-       '(multi_dynamic), and 3 robots + 8 static + 8 moving obstacles (multi_mixed); all '
-       'reach their goals with 0 collisions.')
+bullet('The dynamic-obstacle scenarios E-G are: E, 1 robot + 100 static + 6 moving '
+       'obstacles; F, 3 robots + 6 moving obstacles with no static field; and G, 3 robots '
+       '+ 8 static + 8 moving obstacles; all reach their goals with 0 collisions.')
 bullet('Near-miss events (passing within 0.3 m of an obstacle surface) may occur '
        'without a collision being logged under the point-robot criterion above.')
 

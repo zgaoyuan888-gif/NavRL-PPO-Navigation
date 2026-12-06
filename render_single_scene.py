@@ -67,7 +67,7 @@ def render(agent, fps=10):
         frames.append(np.array(fig.canvas.buffer_rgba()))
 
     plt_close(fig)
-    out_base = os.path.join(THIS_DIR, "videos", "single_dynamic")
+    out_base = os.path.join(THIS_DIR, "videos", "scenario_E_single_dynamic")
     rv._write_clips(out_base, frames, fps)
     print(json.dumps({k: v for k, v in result.items()
                       if k not in ("ego_trajectory", "actor_trajectories",
