@@ -21,7 +21,7 @@ Paper: Xu et al., *NavRL: Learning Safe Flight in Dynamic Environments*, IEEE RA
 | Static-only episode | `src/scripts/navrl_headless.py` → `run_single()` |
 | Dynamic obstacles (peer robots) are defined | `src/scripts/navrl_headless.py` → `crossing_start_goals()` |
 | Dynamic obstacles are simulated / passed to the policy | `src/scripts/navrl_headless.py` → `run_multi_robot()`; `src/quick-demos/utils.py` → `get_dyn_obs_state()` |
-| Mixed static + dynamic videos (3 robots) | `src/scripts/mixed_scenarios.py` → `MIXED_SCENARIOS`, `run_mixed_episode()`; `render_mixed_videos.py` |
+| Dynamic videos on the static-A scene | `src/scripts/mixed_scenarios.py` → `MIXED_SCENARIOS`, `run_mixed_episode()`; `render_mixed_videos.py` |
 | What this revision changed | §7 below (crossing layouts + `min_inter_robot_distance`) |
 
 ---
@@ -258,33 +258,33 @@ all zeros by construction.
 
 ---
 
-## 8. Mixed static + dynamic videos (2026-12-04, reference format)
+## 8. Dynamic-obstacle videos on the static-A scene (2026-12-04)
 
-The review asked for **three dynamic-obstacle videos** in the format of the
-reference clip: multiple goal-seeking robots, gray static circles, orange moving
-obstacles, and a `step / time / reached` HUD.
+The three dynamic videos were rebuilt so they look like the **same simulation**
+as the static video, not a separate demo.  Each clip uses the exact static map,
+robot start, goal, renderer, colors, and 36-beam LiDAR of scenario A (seed 0).
+The only added element is a set of orange moving obstacles:
 
-Each clip therefore has **3 robots**, **8 gray static circles**, and **8-10
-orange moving actors** (speed 1.2 m/s):
+| Clip | Robots | Static | Dynamic | Result | Time | Min clearance |
+|---|---|---|---|---|---|---|
+| `videos/mixed_scene1.gif` | 1 | 100 | 6 | reached 1/1, 0 collisions | 9.6 s | 0.24 m |
+| `videos/mixed_scene2.gif` | 1 | 100 | 10 | reached 1/1, 0 collisions | 9.2 s | 0.19 m |
+| `videos/mixed_scene3.gif` | 1 | 100 | 15 | reached 1/1, 0 collisions | 9.2 s | 0.19 m |
 
-| Clip | Robots | Static | Dynamic | Result | Min clearance |
-|---|---|---|---|---|---|
-| `videos/mixed_scene1.gif` | 3 | 8 | 8 | reached 3/3, 0 collisions | 0.25 m |
-| `videos/mixed_scene2.gif` | 3 | 8 | 10 | reached 3/3, 0 collisions | 0.29 m |
-| `videos/mixed_scene3.gif` | 3 | 8 | 8 | reached 3/3, 0 collisions | 0.18 m |
-
-The three scenes use different seeds/maps.  The actors bounce off the static
-circles and are fed to every robot through `get_dyn_obs_state()`; the policy is
-unchanged.  Raw metrics: `mixed_results.json`.
+The actors move at 1.2 m/s, bounce off the gray static circles, and are fed to
+the policy through `get_dyn_obs_state()`.  The renderer imports the same
+`render_videos` helpers used by the static clip (`_new_figure`,
+`_draw_obstacles`, `_ray_segments`, `_write_clips`), so the figure size, beige
+axes, gray circles, red LiDAR, royal-blue robot, lime trail, navy start square
+and red goal star are identical.  Raw metrics: `mixed_results.json`.
 
 ### 8.1 Where the code is
 
 | File | Function / section | What it does |
 |---|---|---|
-| `src/scripts/mixed_scenarios.py` | `MixedScenario` | Scenario fields: `n_robots`, `n_static`, `n_actors`, `speed`, `seed`. |
-| `src/scripts/mixed_scenarios.py` | `make_static()` / `make_pose()` | Builds the static map and samples non-overlapping robot starts/goals. |
-| `src/scripts/mixed_scenarios.py` | `run_mixed_episode()` | Runs the 3 robots, moves/bounces the actors, checks robot-robot / robot-static / robot-actor collisions, returns metrics + trajectories. |
-| `render_mixed_videos.py` | `render()` / `_draw_frame()` | Renders MP4 + GIF in the reference style (robots, goals, trails, orange actors, gray static, `reached k/3` HUD) and writes `mixed_results.json`. |
+| `src/scripts/mixed_scenarios.py` | `MixedScenario` | Scenario fields: `seed`, `n_actors`, `speed`; `n_static` is always 100. |
+| `src/scripts/mixed_scenarios.py` | `run_mixed_episode()` | Loads scenario A's map/start/goal via `build_scenario(0)`, spawns actors, runs the same policy loop, checks robot-static and robot-actor collisions. |
+| `render_mixed_videos.py` | `render()` | Reuses `render_videos` style helpers (including the 36 LiDAR rays) and adds only the orange actors, arrows, and short trails. |
 
 ### 8.2 Reproduce
 

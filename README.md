@@ -28,7 +28,7 @@ python run_hw_eval.py                 # 30 episodes × 3 scenarios → navrl_hw_
 | Checkpoint weights | `checkpoints/` · `src/quick-demos/ckpts/` |
 | Raw results & written report | `navrl_hw_results.json` · `NavRL_Homework_Report.docx` |
 | Video re-render script (peer robots) | [`render_videos.py`](render_videos.py) |
-| **Mixed dynamic + static videos** (3 robots) | [`render_mixed_videos.py`](render_mixed_videos.py) · [`src/scripts/mixed_scenarios.py`](src/scripts/mixed_scenarios.py) |
+| **Dynamic-obstacle videos** (same scene as A) | [`render_mixed_videos.py`](render_mixed_videos.py) · [`src/scripts/mixed_scenarios.py`](src/scripts/mixed_scenarios.py) |
 
 | Scenario | Robots | Obstacle field | Episodes | Success | Collision |
 |---|---|---|---|---|---|
@@ -64,18 +64,21 @@ editorial title cards). The per-scenario clips below are the authoritative video
 
 [full-quality MP4](videos/scenario_D_crossing3.mp4)
 
-### Mixed dynamic + static videos — 3 robots (reference format)
+### Dynamic-obstacle videos — same simulation as static scenario A
 
-These three clips follow the reference format: **three goal-seeking robots**, gray static
-circles, and orange moving obstacles. The moving actors bounce off the static circles, are fed
-to every robot through `get_dyn_obs_state()`, and the HUD reports
-`step / Time / reached k/3` like the reference clip.
+These three clips use **exactly the same static map, robot start, goal, renderer, colors, and
+36-beam LiDAR as scenario A**. The only addition is a set of orange moving obstacles: 6, 10, and
+15 actors at 1.2 m/s. They are fed to the policy through `get_dyn_obs_state()` and bounce off the
+gray static circles.
 
-| Clip | Robots | Static | Dynamic | Result | Min clearance |
-|---|---|---|---|---|---|
-| `mixed_scene1` | 3 | 8 | 8 | reached 3/3, 0 collision | 0.25 m |
-| `mixed_scene2` | 3 | 8 | 10 | reached 3/3, 0 collision | 0.29 m |
-| `mixed_scene3` | 3 | 8 | 8 (different map) | reached 3/3, 0 collision | 0.18 m |
+| Clip | Robots | Static | Dynamic | Result | Time | Min clearance |
+|---|---|---|---|---|---|---|
+| `mixed_scene1` | 1 | 100 | 6 | reached 1/1, 0 collision | 9.6 s | 0.24 m |
+| `mixed_scene2` | 1 | 100 | 10 | reached 1/1, 0 collision | 9.2 s | 0.19 m |
+| `mixed_scene3` | 1 | 100 | 15 | reached 1/1, 0 collision | 9.2 s | 0.19 m |
+
+The static video is `videos/scenario_A_static_single.gif`; the three dynamic clips are the same
+scene with orange actors added, so they read as the same model rather than a separate demo.
 
 ![Mixed scene 1](videos/mixed_scene1.gif)
 
@@ -210,7 +213,7 @@ NavRL-PPO-Navigation/
 ├── gen_charts.py                 # figure generation (reads navrl_hw_results.json)
 ├── gen_verified_report.py        # report generation (reads navrl_hw_results.json)
 ├── render_videos.py               # re-render per-scenario MP4/GIF clips
-├── render_mixed_videos.py         # render the three mixed static+dynamic clips
+├── render_mixed_videos.py         # render the three dynamic clips on the static-A scene
 ├── checkpoints/
 │   └── navrl_checkpoint.pt       # checkpoint weights (~724 KB)
 ├── src/
@@ -222,7 +225,7 @@ NavRL-PPO-Navigation/
 └── videos/
     ├── NavRL_Demo_Video.mp4      # ~48 s A+B+C demo
     ├── scenario_{A,B,C,D}_*.mp4  # per-scenario clips
-    ├── mixed_scene{1,2,3}.mp4    # 3 robots + static + moving obstacles
+    ├── mixed_scene{1,2,3}.mp4    # scenario A + 6/9/12 moving obstacles
     └── *.gif                     # README previews
 ```
 

@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Render the three reference-style mixed videos.
+"""Render the three dynamic-obstacle clips in the exact style of scenario A.
 
-Each clip: 3 goal-seeking robots, 8 gray static circles, 8-10 orange moving
-obstacles.  The HUD mirrors the reference clip:
-    step N - Time: X.XXs - reached k/3
-
-Outputs (overwritten):
-    videos/mixed_scene1.mp4 / .gif
-    videos/mixed_scene2.mp4 / .gif
-    videos/mixed_scene3.mp4 / .gif
+The static video ``videos/scenario_A_static_single.gif`` is produced by
+``render_videos._render_single``: 8x8 figure, beige axes, 100 gray static
+circles, red 36-beam LiDAR, royal-blue robot, lime trail, navy start square and
+red goal star.  These three clips reuse the same map, start, goal, renderer
+helpers, colors and frame rate.  The only added element is a set of orange
+moving obstacles.
 """
 import argparse
 import json
@@ -31,100 +29,75 @@ for _p in (os.path.join(THIS_DIR, "src", "scripts"),
 
 from mixed_scenarios import MIXED_SCENARIOS, DEFAULT_MIXED_ORDER, run_mixed_episode  # noqa: E402
 from agent import Agent  # noqa: E402
+import render_videos as rv  # noqa: E402
 
 VID_DIR = os.path.join(THIS_DIR, "videos")
-ROBOT_COLORS = ["#1565C0", "#C62828", "#2E7D32", "#6A1B9A", "#EF6C00"]
-ACTOR_COLOR = "#FB8C00"
-STATIC_COLOR = "#9E9E9E"
-GOAL_COLOR = "#C62828"
+ACTOR_COLOR = "#E65100"
 
 
-def _draw_frame(ax, result, k, fps, n_frames):
-    ax.clear()
-    ax.set_xlim(-20, 20)
-    ax.set_ylim(-20, 20)
-    ax.set_aspect("equal")
-    ax.set_facecolor("#FAFAFA")
-    ax.grid(True, color="#E0E0E0", linewidth=0.5)
-    ax.set_xlabel("x position (m)")
-    ax.set_ylabel("y position (m)")
-
-    trajs = [np.array(t) for t in result["robot_trajectories"]]
-    actors = [np.array(t) for t in result["actor_trajectories"]]
-    goals = [np.array(g) for g in result["goals"]]
-    def idx_for(traj):
-        return min(k, len(traj) - 1)
-
-    reached = sum(1 for i, t in enumerate(trajs)
-                  if np.linalg.norm(t[idx_for(t)] - goals[i]) < 0.3)
-    t = k / fps
-    ax.set_title(
-        f"Mixed dynamic & static obstacles — step {k} — "
-        f"Time: {t:.2f}s — reached {reached}/{result['num_robots']}",
-        fontsize=11, fontweight="bold")
-
-    for ox, oy, orad in result["obstacles"]:
-        ax.add_patch(Circle((ox, oy), orad, facecolor=STATIC_COLOR, alpha=0.75,
-                            edgecolor="none", zorder=1))
-
-    for i, traj in enumerate(actors):
-        aidx = min(k, len(traj) - 1)
-        lo = max(0, aidx - 12)
-        ax.plot(traj[lo:aidx + 1, 0], traj[lo:aidx + 1, 1], "--", lw=0.8,
-                color=ACTOR_COLOR, alpha=0.5, zorder=2)
-        p = traj[aidx]
-        ax.add_patch(Circle(p, 0.30, facecolor=ACTOR_COLOR, edgecolor="black",
-                            lw=0.6, zorder=5))
-        ax.annotate("", xy=(p[0] + 0.8, p[1]), xytext=(p[0], p[1]),
-                    arrowprops=dict(arrowstyle="-|>", color="black", lw=1.0),
-                    zorder=6)
-
-    for i, traj in enumerate(trajs):
-        color = ROBOT_COLORS[i % len(ROBOT_COLORS)]
-        idx = idx_for(traj)
-        ax.plot(traj[:idx + 1, 0], traj[:idx + 1, 1], "-", lw=1.8, color=color,
-                alpha=0.9, zorder=3)
-        ax.plot(traj[idx, 0], traj[idx, 1], "o", ms=8, color=color,
-                markeredgecolor="white", zorder=7)
-        ax.plot(goals[i][0], goals[i][1], "*", ms=13, color=color, zorder=4)
-
-    from matplotlib.lines import Line2D
-    handles = [Line2D([0], [0], color=ROBOT_COLORS[i], marker="o", lw=1.5,
-                      label=f"Robot {i + 1}") for i in range(result["num_robots"])]
-    handles.append(Line2D([0], [0], color=ACTOR_COLOR, marker="o", lw=0,
-                          label="Dynamic obstacle"))
-    handles.append(Line2D([0], [0], color=STATIC_COLOR, marker="o", lw=0,
-                          label="Static obstacle"))
-    ax.legend(handles=handles, loc="upper left", fontsize=7, framealpha=0.9)
+def _draw_actors(ax, actors, k):
+    artists = []
+    for traj in actors:
+        traj = np.asarray(traj)
+        lo = max(0, k - 18)
+        line, = ax.plot(traj[lo:k + 1, 0], traj[lo:k + 1, 1], "--", lw=0.8,
+                        color=ACTOR_COLOR, alpha=0.55, zorder=3)
+        artists.append(line)
+        p = traj[k]
+        patch = Circle(p, 0.30, facecolor=ACTOR_COLOR, edgecolor="black",
+                       lw=0.6, zorder=6)
+        ax.add_patch(patch)
+        artists.append(patch)
+        ann = ax.annotate("", xy=(p[0] + 0.8, p[1]), xytext=(p[0], p[1]),
+                          arrowprops=dict(arrowstyle="-|>", color="black", lw=1.0),
+                          zorder=7)
+        artists.append(ann)
+    return artists
 
 
 def render(key, agent, fps=10):
-    result = run_mixed_episode(agent, MIXED_SCENARIOS[key], device="cpu")
-    trajs = [np.array(t) for t in result["robot_trajectories"]]
+    scenario = MIXED_SCENARIOS[key]
+    result = run_mixed_episode(agent, scenario, device="cpu")
+    ego = np.array(result["robot_trajectories"][0])
     actors = [np.array(t) for t in result["actor_trajectories"]]
-    n = max(len(t) for t in trajs)
+    obstacles = result["obstacles"]
+    goal = np.array(result["goals"][0])
+    start = ego[0]
 
-    fig, ax = plt.subplots(figsize=(8, 8))
-    fig.patch.set_facecolor("#FAFAFA")
+    fig, ax = rv._new_figure()
+    rv._draw_obstacles(ax, obstacles)
+    ax.plot(*goal, marker="*", ms=15, color="red", linestyle="None", zorder=4)
+    ax.plot(*start, marker="s", ms=8, color="navy", linestyle="None", zorder=4)
+    trail_line, = ax.plot([], [], "-", lw=1.5, color=rv.TRAIL_COLOR, zorder=5)
+    robot_dot, = ax.plot([], [], "o", ms=6, color=rv.ROBOT_COLOR, zorder=7)
+    ray_lines = [ax.plot([], [], f"{rv.RAY_COLOR}--", lw=0.5, zorder=2)[0]
+                 for _ in range(36)]
+
     frames = []
-    for k in range(n):
-        _draw_frame(ax, result, k, fps, n)
+    actor_artists = []
+    for k in range(len(ego)):
+        for art in actor_artists:
+            art.remove()
+        trail = ego[:k + 1]
+        trail_line.set_data(trail[:, 0], trail[:, 1])
+        robot_dot.set_data([ego[k, 0]], [ego[k, 1]])
+        segs = rv._ray_segments(ego[k], goal, obstacles, "cpu")
+        for line, seg in zip(ray_lines, segs):
+            if seg is not None and len(seg) == 2:
+                line.set_data([seg[0][0], seg[1][0]], [seg[0][1], seg[1][1]])
+            else:
+                line.set_data([], [])
+        actor_artists = _draw_actors(ax, actors, k)
         fig.canvas.draw()
-        frames.append(np.array(fig.canvas.buffer_rgba())[..., :3])
+        frames.append(np.array(fig.canvas.buffer_rgba()))
+
     plt.close(fig)
-
-    mp4 = os.path.join(VID_DIR, f"mixed_{key}.mp4")
-    gif = os.path.join(VID_DIR, f"mixed_{key}.gif")
-    with imageio.get_writer(mp4, fps=fps, codec="libx264", quality=8,
-                            pixelformat="yuv420p") as writer:
-        for frame in frames:
-            writer.append_data(frame)
-    imageio.mimsave(gif, frames, fps=fps, loop=0)
-
+    out_base = os.path.join(VID_DIR, f"mixed_{key}")
+    rv._write_clips(out_base, frames, fps)
     print(json.dumps({k: v for k, v in result.items()
                       if k not in ("robot_trajectories", "actor_trajectories",
                                    "obstacles", "starts", "goals")}, indent=2))
-    print(f"  -> {mp4}\n  -> {gif}")
+    print(f"  -> {out_base}.mp4/.gif")
     return result
 
 
@@ -147,7 +120,7 @@ def main():
     out = os.path.join(THIS_DIR, "mixed_results.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"scenes": records}, f, indent=2)
-    print(f"Saved: {out}")
+    print("Saved:", out)
 
 
 if __name__ == "__main__":
