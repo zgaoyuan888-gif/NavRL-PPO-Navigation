@@ -28,7 +28,7 @@ python run_hw_eval.py                 # 30 episodes × 3 scenarios → navrl_hw_
 | Checkpoint weights | `checkpoints/` · `src/quick-demos/ckpts/` |
 | Raw results & written report | `navrl_hw_results.json` · `NavRL_Homework_Report.docx` |
 | Video re-render script (peer robots) | [`render_videos.py`](render_videos.py) |
-| **Assignment videos** (static / pure dynamic / mixed) | `scenario_A_static_single` · [`render_multi_scenes.py`](render_multi_scenes.py) · [`src/scripts/multi_scene.py`](src/scripts/multi_scene.py) |
+| **Assignment videos** (static / 1-robot dynamic / 3-robot dynamic / mixed) | `scenario_A_static_single` · [`render_single_scene.py`](render_single_scene.py) · [`render_multi_scenes.py`](render_multi_scenes.py) |
 
 | Scenario | Robots | Obstacle field | Episodes | Success | Collision |
 |---|---|---|---|---|---|
@@ -64,38 +64,44 @@ editorial title cards). The per-scenario clips below are the authoritative video
 
 [full-quality MP4](videos/scenario_D_crossing3.mp4)
 
-### Assignment videos: static, pure dynamic, and mixed
+### Assignment videos: three dynamic videos + static reference
 
-The three required videos are:
+The static reference is `videos/scenario_A_static_single.gif` (1 robot, 100 gray circles, no
+dynamic obstacles). The three **dynamic-obstacle** videos are:
 
-1. **Static only** — scenario A, 1 robot, 100 gray static circles
-   (`videos/scenario_A_static_single.gif`);
-2. **Pure dynamic** — 3 robots, no static circles, 6 orange moving obstacles
+1. **1 robot, static + dynamic** — 100 gray static circles + 6 orange balls
+   (`videos/single_dynamic.gif`);
+2. **3 robots, pure dynamic** — no static circles + 6 orange balls
    (`videos/multi_dynamic.gif`);
-3. **Static + dynamic** — 3 robots, 8 gray static circles, 8 orange moving obstacles
+3. **3 robots, static + dynamic** — 8 gray static circles + 8 orange balls
    (`videos/multi_mixed.gif`).
 
-All three use the same policy/checkpoint. The two 3-robot scenes use the same robot starts and
-goals, so the second and third clips differ only by the presence of the static field. The moving
-obstacles are drawn as **plain orange balls with radius 0.5 m**—the same visual size as the static
-circles—**without trails or velocity arrows**.
+All four clips use the same policy/checkpoint. The moving obstacles are drawn as **plain orange
+balls with radius 0.5 m**—the same visual size as the static circles—**without trails or velocity
+arrows**.
 
 | Video | Robots | Static | Dynamic | Result | Time | Min clearance |
 |---|---|---|---|---|---|---|
 | `scenario_A_static_single` | 1 | 100 | 0 | reached 1/1, 0 collision | 9.3 s | 0.26 m |
+| `single_dynamic` | 1 | 100 | 6 | reached 1/1, 0 collision | 9.1 s | 0.29 m |
 | `multi_dynamic` | 3 | 0 | 6 | reached 3/3, 0 collision | 9.7 s | 0.77 m |
 | `multi_mixed` | 3 | 8 | 8 | reached 3/3, 0 collision | 14.7 s | 0.25 m |
+
+![1 robot, static + dynamic](videos/single_dynamic.gif)
 
 ![Pure dynamic: 3 robots, 6 moving obstacles](videos/multi_dynamic.gif)
 
 ![Mixed: 3 robots, 8 static + 8 moving obstacles](videos/multi_mixed.gif)
 
-Code: [`src/scripts/multi_scene.py`](src/scripts/multi_scene.py) (3-robot scenes) and
-[`render_multi_scenes.py`](render_multi_scenes.py) (recording + `multi_results.json`).
+Code: [`src/scripts/single_scene.py`](src/scripts/single_scene.py) for the 1-robot clip,
+[`src/scripts/multi_scene.py`](src/scripts/multi_scene.py) for the two 3-robot clips, and
+[`render_single_scene.py`](render_single_scene.py) / [`render_multi_scenes.py`](render_multi_scenes.py)
+for recording (`single_results.json` / `multi_results.json`).
 Re-render with:
 
 ```bash
-python render_multi_scenes.py           # -> videos/multi_dynamic.*, videos/multi_mixed.* + multi_results.json
+python render_single_scene.py    # -> videos/single_dynamic.* + single_results.json
+python render_multi_scenes.py   # -> videos/multi_dynamic.*, videos/multi_mixed.* + multi_results.json
 ```
 
 The red rays in Scenario A are the 36-beam LiDAR; the growing lines behind each robot are the
@@ -217,18 +223,20 @@ NavRL-PPO-Navigation/
 ├── gen_charts.py                 # figure generation (reads navrl_hw_results.json)
 ├── gen_verified_report.py        # report generation (reads navrl_hw_results.json)
 ├── render_videos.py               # re-render per-scenario MP4/GIF clips
+├── render_single_scene.py         # render the 1-robot static+dynamic clip
 ├── render_multi_scenes.py         # render pure-dynamic and mixed 3-robot clips
 ├── checkpoints/
 │   └── navrl_checkpoint.pt       # checkpoint weights (~724 KB)
 ├── src/
 │   ├── quick-demos/              # NavRL policy code (agent.py, env.py, ppo.py, utils.py, demos)
 │   │   └── ckpts/navrl_checkpoint.pt  # copy the Agent loads at runtime
-│   ├── scripts/                  # navrl_headless.py, multi_scene.py + upstream training reference
+│   ├── scripts/                  # navrl_headless.py, single_scene.py, multi_scene.py + upstream reference
 │   └── cfg/                      # ppo.yaml · train.yaml · drone.yaml · sim.yaml
 ├── figures/                      # network, pipeline, reward, results, trajectories
 └── videos/
     ├── NavRL_Demo_Video.mp4      # ~48 s A+B+C demo
     ├── scenario_{A,B,C,D}_*.mp4  # per-scenario clips
+    ├── single_dynamic.mp4        # 1 robot + 100 static + 6 moving obstacles
     ├── multi_dynamic.mp4         # 3 robots + 6 moving obstacles, no static field
     ├── multi_mixed.mp4           # 3 robots + 8 static + 8 moving obstacles
     └── *.gif                     # README previews

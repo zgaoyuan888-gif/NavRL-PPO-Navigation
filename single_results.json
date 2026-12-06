@@ -1,0 +1,19 @@
+{
+  "scenario": "single",
+  "title": "1 robot + static + 6 dynamic obstacles",
+  "seed": 0,
+  "success": true,
+  "collision": false,
+  "reached": 1,
+  "num_robots": 1,
+  "num_actors": 6,
+  "num_static": 100,
+  "actor_speed": 1.2,
+  "steps": 91,
+  "completion_time": 9.1,
+  "min_clearance": 0.293,
+  "goal": [
+    -5.399485475325964,
+    -3.4960831748430614
+  ]
+}
