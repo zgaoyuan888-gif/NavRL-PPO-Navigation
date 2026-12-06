@@ -89,9 +89,15 @@ arrows**.
 
 ![1 robot, static + dynamic](videos/single_dynamic.gif)
 
+[full-quality MP4](videos/single_dynamic.mp4)
+
 ![Pure dynamic: 3 robots, 6 moving obstacles](videos/multi_dynamic.gif)
 
+[full-quality MP4](videos/multi_dynamic.mp4)
+
 ![Mixed: 3 robots, 8 static + 8 moving obstacles](videos/multi_mixed.gif)
+
+[full-quality MP4](videos/multi_mixed.mp4)
 
 Code: [`src/scripts/single_scene.py`](src/scripts/single_scene.py) for the 1-robot clip,
 [`src/scripts/multi_scene.py`](src/scripts/multi_scene.py) for the two 3-robot clips, and
