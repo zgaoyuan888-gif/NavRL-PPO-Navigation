@@ -1,0 +1,34 @@
+{
+  "scenes": [
+    {
+      "scenario": "dynamic",
+      "title": "3 robots + pure dynamic obstacles",
+      "seed": 0,
+      "success": true,
+      "collision": false,
+      "reached": 3,
+      "num_robots": 3,
+      "num_actors": 6,
+      "num_static": 0,
+      "actor_speed": 1.0,
+      "steps": 97,
+      "completion_time": 9.7,
+      "min_clearance": 0.974
+    },
+    {
+      "scenario": "mixed",
+      "title": "3 robots + static + dynamic obstacles",
+      "seed": 0,
+      "success": true,
+      "collision": false,
+      "reached": 3,
+      "num_robots": 3,
+      "num_actors": 8,
+      "num_static": 8,
+      "actor_speed": 1.2,
+      "steps": 147,
+      "completion_time": 14.7,
+      "min_clearance": 0.245
+    }
+  ]
+}
